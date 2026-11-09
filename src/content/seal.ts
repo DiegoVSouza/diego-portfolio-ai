@@ -31,7 +31,7 @@ export const CARD_PROJECTS: Record<string, string[]> = {
 const G = (en: string, pt: string): Text => ({ en, pt });
 const GROUPS: Record<string, Text> = {
   idp: G("a third-party identity provider", "um provedor de identidade de terceiro"),
-  quality: G("model-quality evaluation with human review", "avaliação de qualidade do modelo com revisão humana"),
+  quality: G("model-quality evaluation", "avaliação de qualidade do modelo"),
   toolkitQuality: G("cost, latency and quality against a real model", "custo, latência e qualidade com modelo real"),
   rag: G("RAG and refusal against a real model", "RAG e recusa com modelo real"),
   frameworkQuality: G("a quality comparison between frameworks", "comparação de qualidade entre frameworks"),
@@ -60,7 +60,7 @@ const AXIS_GROUP: Record<string, string> = {
   "triaged 34 files; evidence and independent review": "checklists",
   "triaged 34 files": "checklists", "evidence and independent review": "checklists",
   "third party idp": "idp", "external idp": "idp", "external idp acceptance": "idp", "external identity": "idp", "external idp and queued job revocation": "idp",
-  "semantic quality": "quality", "real model evaluation": "quality", "model quality and human review": "quality",
+  "semantic quality": "quality", "real model evaluation": "quality", "model quality and human review": "quality", "model quality": "quality",
   "cost latency model quality": "toolkitQuality", "external rag and model refusal": "rag", "framework quality metrics": "frameworkQuality",
   "p04 model metrics": "modelMetrics", "production metrics": "prodMetrics", "production acceptance": "prodAcceptance", production: "prodAcceptance",
   "service integration": "serviceIntegration", provisional: "provisional", "review and promotion": "provisional", "local service e2e": "localServices",

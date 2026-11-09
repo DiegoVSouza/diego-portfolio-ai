@@ -27,7 +27,7 @@
         "PERF-001",
         "SEC-001"
       ],
-      "status": "PASS_LOCAL; SCREEN_READER_AND_OWNER_SQUINT_REVIEW_PENDING",
+      "status": "PASS_LOCAL; OWNER_REVIEWED",
       "evidence": "artifacts/evidence/portfolio-001/check-full.txt"
     },
     {
