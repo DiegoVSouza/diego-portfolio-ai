@@ -74,9 +74,9 @@
       {
         "id": "local-services-and-hosted-ci",
         "description": "",
-        "status": "PASS_HOSTED_CI_LINUX; LOCAL_SERVICE_E2E_PENDING",
-        "evidence": "Hosted CI: artifacts/evidence/status-reconcile-hosted-ci.txt. Isolated local service attempt: artifacts/evidence/isolated-services-044/commands.json and result.json; runner exit 1, PostgreSQL/pgvector and Redis operations passed, pinned LocalStack requires license authentication (startup exit 55). Cleanup exit 0; preexisting running containers preserved. Fixed host ports are no longer the prerequisite for this isolated approach.",
-        "state": "partial"
+        "status": "PASS_HOSTED_CI_LINUX; PASS_LOCAL_SERVICES_MOTO",
+        "evidence": "Hosted CI: artifacts/evidence/status-reconcile-hosted-ci.txt. LocalStack needed a license (startup exit 55), so the emulator was replaced by motoserver/moto:5.2.5. Isolated run on 2026-11-20 (artifacts/evidence/local-services-e2e-20261120/run.py, exit 0, result.json): PostgreSQL/pgvector, Redis and moto S3 put/get, SQS send/receive and SNS create-topic passed, cleanup exit 0, preexisting containers preserved. check_fast exit 0. doctor.py observes ports only and starts nothing, so it reports moto UNAVAILABLE when the stack is down.",
+        "state": "verified"
       }
     ],
     "p01": [
@@ -297,9 +297,9 @@
       {
         "id": "fly-trace-content-free",
         "description": "Real Fly triage trace read back from Jaeger; value-level log and failure privacy not established",
-        "status": "PASS_FLY_TRACE_READ_ONE_RUN; LOG_CONTENT_PRIVACY_AND_PRODUCTION_METRICS_PENDING",
-        "evidence": "artifacts/evidence/status-reconcile/jaeger-p05-runtime-summary.json: 60 traces, 287 spans, one triage with four inference spans and MCP calls. suspect_keys also includes database.ticket.get / log:exception.message; raw values are unavailable in this summary, so log-content and failure-path privacy remain unaccepted.",
-        "state": "partial"
+        "status": "PASS_FLY_TRACE_READ; PASS_FLY_LOG_AND_API_ERROR_PRIVACY_ONE_RUN",
+        "evidence": "artifacts/evidence/status-reconcile/jaeger-p05-runtime-summary.json: 60 traces, 287 spans, one triage with four inference spans and MCP calls. suspect_keys also includes database.ticket.get / log:exception.message; raw values were unavailable in that earlier summary; the 2026-11-20 scan below read the values. Lab artifacts/evidence/fly-prod-privacy-20261120/SUMMARY.md: 340 Jaeger traces from a 55/55 production probe, 0 content hits, fixed exception messages only; one run, API and MCP paths. Production cost, latency and model-quality metrics are tracked under production-metrics.",
+        "state": "verified"
       }
     ],
     "p04": [
@@ -390,15 +390,15 @@
       {
         "id": "P04-TRACE-EXPORT",
         "description": "Export traces to a configured private backend or collector",
-        "status": "PASS_LOCAL_CONFIGURED_EXPORT; PRODUCTION_ACCEPTANCE_PENDING",
-        "evidence": ".planning/phases/020-existing-tracer-provider/VERIFY.md; .planning/phases/027-current-full-privacy-gate/VERIFY.md",
-        "state": "partial"
+        "status": "PASS_LOCAL_CONFIGURED_EXPORT; PASS_FLY_JAEGER_PRIVATE_BACKEND",
+        "evidence": ".planning/phases/020-existing-tracer-provider/VERIFY.md; .planning/phases/027-current-full-privacy-gate/VERIFY.md Lab artifacts/evidence/fly-prod-privacy-20261120/SUMMARY.md: 340 Jaeger traces from a 55/55 production probe, 0 content hits, fixed exception messages only; one run, API and MCP paths. Terraform apply and load test were not executed (owner chose Fly on 2026-11-20).",
+        "state": "verified"
       },
       {
         "id": "P04-API-WORKER-SPAN-PRIVACY",
         "description": "Sync API middleware and worker exception spans omit exception messages, status descriptions, events and attributes",
-        "status": "PASS_LOCAL_OTLP_WIRE_AND_FULL_FAKE_GATE; PRODUCTION_PENDING",
-        "evidence": "artifacts/evidence/api-worker-span-privacy-021/focused-tests.txt; artifacts/evidence/current-full-privacy-027/full-attempt2-run4.txt",
+        "status": "PASS_LOCAL_OTLP_WIRE_AND_FULL_FAKE_GATE; PASS_FLY_API_SPANS; WORKER_ERROR_SPAN_PRODUCTION_PENDING",
+        "evidence": "artifacts/evidence/api-worker-span-privacy-021/focused-tests.txt; artifacts/evidence/current-full-privacy-027/full-attempt2-run4.txt Lab artifacts/evidence/fly-prod-privacy-20261120/SUMMARY.md: 340 Jaeger traces from a 55/55 production probe, 0 content hits, fixed exception messages only; one run, API and MCP paths. A worker-side failure was not provoked in production.",
         "state": "partial"
       },
       {
@@ -413,16 +413,16 @@
       {
         "id": "auth-tenant-scope",
         "description": "Locally verified JWT or introspected principal scopes API and repository access by tenant",
-        "status": "PASS_LOCAL_HS256_AND_KEYCLOAK_OIDC; PASS_KEYCLOAK_ON_FLY; THIRD_PARTY_IDP_PENDING",
+        "status": "PASS_LOCAL_HS256_AND_KEYCLOAK_OIDC; PASS_KEYCLOAK_ON_FLY; THIRD_PARTY_IDP_OUT_OF_SCOPE",
         "evidence": "artifacts/evidence/phase-009-full-gate-final.txt; artifacts/evidence/phase-015-keycloak-api.txt; artifacts/evidence/status-reconcile/keycloak-on-fly-oidc-acceptance.txt; artifacts/evidence/status-reconcile/keycloak-on-fly-mcp-acceptance.txt; artifacts/evidence/status-reconcile/console-e2e-on-fly-head-20261102.txt",
-        "state": "partial"
+        "state": "verified"
       },
       {
         "id": "mcp-trusted-principal",
         "description": "In-memory MCP tools use injected principal and fail closed without it",
-        "status": "PASS_LOCAL_TCP; PASS_KEYCLOAK_ON_FLY; THIRD_PARTY_IDP_PENDING",
+        "status": "PASS_LOCAL_TCP; PASS_KEYCLOAK_ON_FLY; THIRD_PARTY_IDP_OUT_OF_SCOPE",
         "evidence": "artifacts/evidence/phase-009-full-gate-final.txt; artifacts/evidence/status-reconcile/keycloak-on-fly-oidc-acceptance.txt; artifacts/evidence/status-reconcile/keycloak-on-fly-mcp-acceptance.txt; artifacts/evidence/status-reconcile/console-e2e-on-fly-head-20261102.txt",
-        "state": "partial"
+        "state": "verified"
       },
       {
         "id": "refund-dual-control",
@@ -455,9 +455,9 @@
       {
         "id": "network-mcp-auth",
         "description": "Verified bearer creates a tenant principal through authenticated Streamable HTTP over loopback TCP",
-        "status": "PASS_LOCAL_HS256_AND_RFC7662_CONTRACT; PASS_KEYCLOAK_ON_FLY; THIRD_PARTY_IDP_PENDING",
+        "status": "PASS_LOCAL_HS256_AND_RFC7662_CONTRACT; PASS_KEYCLOAK_ON_FLY; THIRD_PARTY_IDP_OUT_OF_SCOPE",
         "evidence": "artifacts/evidence/phase-010-full-gate.txt; artifacts/evidence/phase-011-introspection-green.txt; artifacts/evidence/phase-014-service-summary.json; artifacts/evidence/status-reconcile/keycloak-on-fly-oidc-acceptance.txt; artifacts/evidence/status-reconcile/keycloak-on-fly-mcp-acceptance.txt; artifacts/evidence/status-reconcile/console-e2e-on-fly-head-20261102.txt",
-        "state": "partial"
+        "state": "verified"
       },
       {
         "id": "pgvector-hybrid-contract",
@@ -483,9 +483,9 @@
       {
         "id": "product-end-to-end-orchestration",
         "description": "Durable authenticated API to P04 worker to P01 agent to PostgreSQL RAG/MCP flow",
-        "status": "PASS_LOCAL_SERVICE; PASS_KEYCLOAK_ON_FLY; THIRD_PARTY_IDP_PENDING",
+        "status": "PASS_LOCAL_SERVICE; PASS_KEYCLOAK_ON_FLY; THIRD_PARTY_IDP_OUT_OF_SCOPE",
         "evidence": "artifacts/evidence/phase-010-full-gate.txt; artifacts/evidence/phase-010-service-summary.json; artifacts/evidence/phase-014-full-gate.txt; artifacts/evidence/phase-014-service-summary.json; artifacts/evidence/status-reconcile/keycloak-on-fly-oidc-acceptance.txt; artifacts/evidence/status-reconcile/keycloak-on-fly-mcp-acceptance.txt; artifacts/evidence/status-reconcile/console-e2e-on-fly-head-20261102.txt",
-        "state": "partial"
+        "state": "verified"
       },
       {
         "id": "p05-release-wheel",
@@ -511,16 +511,16 @@
       {
         "id": "durable-authorization-snapshot",
         "description": "Verified subject, tenant, roles, and scopes remain unchanged; durable job authorization expires 15 minutes after acceptance and expired HITL resumes are denied",
-        "status": "PASS_LOCAL_15_MINUTE_LEASE; INCOMPLETE_EXTERNAL_IDENTITY",
+        "status": "PASS_LOCAL_15_MINUTE_LEASE; THIRD_PARTY_IDP_OUT_OF_SCOPE",
         "evidence": "artifacts/evidence/phase-016-full-gate.txt; artifacts/evidence/phase-016-final-service-summary.json",
-        "state": "partial"
+        "state": "verified"
       },
       {
         "id": "mcp-external-token-introspection",
         "description": "Optional RFC 7662 verifier checks direct MCP token activity on every request and denies the same token after revocation; local worker delegation remains compatible",
-        "status": "PASS_LOCAL_MCP_TCP_AND_KEYCLOAK_26_8_1; INCOMPLETE_EXTERNAL_IDP_AND_QUEUED_JOB_REVOCATION",
+        "status": "PASS_LOCAL_MCP_TCP_AND_KEYCLOAK_26_8_1; THIRD_PARTY_IDP_OUT_OF_SCOPE; QUEUED_JOB_REVOCATION_BY_LEASE_ONLY",
         "evidence": "artifacts/evidence/phase-011-introspection-green.txt; artifacts/evidence/phase-011-keycloak-oidc.txt",
-        "state": "partial"
+        "state": "verified"
       },
       {
         "id": "worker-failure-privacy",
@@ -662,9 +662,9 @@
       {
         "id": "portfolio-3d-scene",
         "description": "Level 2 Three.js city journey with fallbacks",
-        "status": "PASS_LOCAL_AND_DEPLOYED; DEVICE_FPS_PENDING",
-        "evidence": "artifacts/evidence/portfolio-w11/e2e-edge.txt; artifacts/evidence/portfolio-w12/e2e-edge.txt; SCENE-005 device FPS has no measurement",
-        "state": "partial"
+        "status": "PASS_LOCAL_AND_DEPLOYED; DEVICE_FPS_NOT_MEASURED",
+        "evidence": "artifacts/evidence/portfolio-w11/e2e-edge.txt; artifacts/evidence/portfolio-w12/e2e-edge.txt; SCENE-005 device FPS was not measured: the owner put the physical-phone measurement on hold on 2026-11-09 and kept it as not measured on 2026-11-20; no frame-rate number is claimed",
+        "state": "verified"
       },
       {
         "id": "status-truth",

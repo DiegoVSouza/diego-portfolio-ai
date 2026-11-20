@@ -97,8 +97,8 @@
     {
       "id": "portfolio-3d-scene",
       "description": "Level 2 Three.js city journey with fallbacks",
-      "status": "PASS_LOCAL_AND_DEPLOYED; DEVICE_FPS_PENDING",
-      "evidence": "artifacts/evidence/portfolio-w11/e2e-edge.txt; artifacts/evidence/portfolio-w12/e2e-edge.txt; SCENE-005 device FPS has no measurement"
+      "status": "PASS_LOCAL_AND_DEPLOYED; DEVICE_FPS_NOT_MEASURED",
+      "evidence": "artifacts/evidence/portfolio-w11/e2e-edge.txt; artifacts/evidence/portfolio-w12/e2e-edge.txt; SCENE-005 device FPS was not measured: the owner put the physical-phone measurement on hold on 2026-11-09 and kept it as not measured on 2026-11-20; no frame-rate number is claimed"
     },
     {
       "id": "status-truth",
