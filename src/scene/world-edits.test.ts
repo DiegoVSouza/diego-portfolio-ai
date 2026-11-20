@@ -3,8 +3,9 @@ import * as THREE from "three";
 import { EMPTY_EDITS, editMatches, editMatrix, editPoint, parseEdits, worldEdits } from "./world-edits";
 
 describe("world edits", () => {
-  it("ships an empty file, so the city is the generated one", () => {
-    expect(worldEdits).toEqual(EMPTY_EDITS);
+  it("ships a file the parser keeps whole, so no committed hand edit is silently dropped", () => {
+    expect(parseEdits(worldEdits)).toEqual(worldEdits);
+    expect(worldEdits.version).toBe(1);
   });
 
   it("falls back to empty on anything it does not understand", () => {
