@@ -1,0 +1,16 @@
+Working directory: projects/p07
+Command: npm run catalog:gen
+Exit code: 0
+Output: catalog: written
+
+Command: npm test (before status mapping)
+Exit code: 1
+Output: 1 failed, 129 passed; STAT-006 found unknown axis "holdout".
+
+Command: npm test (after status mapping)
+Exit code: 0
+Output: Test Files 19 passed (19); Tests 130 passed (130).
+
+Command: python scripts/check_full.py
+Exit code: 0
+Output: catalog, evidence and flows PASS; 130 unit tests passed; fast, build, budget and e2e exit 0; 64 browser tests passed; check-full: PASS.
