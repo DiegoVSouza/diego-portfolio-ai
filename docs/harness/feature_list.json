@@ -34,8 +34,8 @@
       "id": "portfolio-deploy",
       "description": "Hosting and public URL on Cloudflare Pages",
       "requirement_ids": [],
-      "status": "PASS_PAGES_DEPLOYED_CLEAN_TREE",
-      "evidence": "artifacts/evidence/portfolio-w7b/deploy-pages.txt; 2026-11-02 deploy of commit b99b03f with dirty=false, recorded in the lab repository at artifacts/evidence/pages/; .planning/phases/018-catalog-refresh/VERIFY.md"
+      "status": "PASS_PAGES_DEPLOYED_DIRTY_TREE",
+      "evidence": "artifacts/evidence/catalog-p02-v3-018/deploy-pages.txt; commit 126b54c deployed to main with dirty=true only for 18 pre-existing screenshots preserved outside the commit; https://bc46da10.diego-portfolio-ai.pages.dev; historical clean-tree deploy: artifacts/evidence/portfolio-w7b/deploy-pages.txt"
     },
     {
       "id": "portfolio-design-system",

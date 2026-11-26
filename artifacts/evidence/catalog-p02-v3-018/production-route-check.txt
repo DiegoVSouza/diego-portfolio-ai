@@ -1,0 +1,5 @@
+Command: Invoke-WebRequest GET against production pages.dev URL; require HTTP 200 on four routes.
+200 https://diego-portfolio-ai.pages.dev/ result_17_of_24=False
+200 https://diego-portfolio-ai.pages.dev/pt/ result_17_of_24=False
+200 https://diego-portfolio-ai.pages.dev/projects/toolkit/ result_17_of_24=True
+200 https://diego-portfolio-ai.pages.dev/pt/projects/toolkit/ result_17_of_24=True

@@ -1,0 +1,15 @@
+
+ ⛅️ wrangler 4.105.0 (update available 4.168.0)
+───────────────────────────────────────────────
+✨ Compiled Worker successfully
+Uploading... (76/123)
+Uploading... (92/123)
+Uploading... (107/123)
+Uploading... (123/123)
+✨ Success! Uploaded 47 files (76 already uploaded) (1.77 sec)
+
+✨ Uploading _headers
+✨ Uploading Functions bundle
+✨ Uploading _routes.json
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://bc46da10.diego-portfolio-ai.pages.dev

@@ -1,0 +1,3 @@
+Command: restore the 18 pre-existing PNGs from C:\estudo\Golpe\lab\.tmp\p07-catalog-p02-v3-018 and compare SHA-256 hashes with screenshots-before.txt
+Output: Restored and verified 18 screenshots
+Exit code: 0
