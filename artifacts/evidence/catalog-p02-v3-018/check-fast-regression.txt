@@ -1,0 +1,6 @@
+Command: python scripts/check_fast.py
+Exit code: 1
+
+Regression: STAT-006 rejected the untranslated seal axis `phase 018 deploy`, introduced by the unsupported feature-list status `PHASE_018_DEPLOY_PENDING`.
+Suite result: 1 test failed, 129 passed; lint, typecheck, catalog, evidence, and flow checks exited 0.
+Resolution: removed the unsupported status token; did not change or weaken the test. Final fast gate is recorded in check-fast-finalphase.txt and check-fast-finalphase-exit-code.txt.

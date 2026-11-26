@@ -1,0 +1,23 @@
+catalog: PASS
+evidence: PASS (24 records)
+flows: PASS (9 flows, paths checked at the pins)
+
+ RUN  v5.0.5 C:/estudo/Golpe/lab/projects/p07
+
+
+ Test Files  19 passed (19)
+      Tests  130 passed (130)
+   Start at  21:26:25
+   Duration  29.40s (environment 83%, setup 12%, tests 4%, import 1%)
+
+Environment  jsdom was created 19 times · 254.57s total, 83% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+lint: exit 0
+typecheck: exit 0
+catalog:check: exit 0
+evidence:check: exit 0
+flow:check: exit 0
+test: exit 0
+check-fast: OK

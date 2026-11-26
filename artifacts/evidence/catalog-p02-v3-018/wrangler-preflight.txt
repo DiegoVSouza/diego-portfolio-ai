@@ -1,0 +1,12 @@
+Command: npm exec -- wrangler --version
+Output: 4.105.0
+Exit code: 0
+
+Command: npm exec -- wrangler whoami
+Exit code: 0; authenticated OAuth session has Pages write permission.
+
+Command: npm exec -- wrangler pages deployment list --project-name diego-portfolio-ai --environment production --json
+Exit code: 0; existing production deployment is on branch main at https://37226e93.diego-portfolio-ai.pages.dev (source commit 27ae743).
+
+Command reference: https://developers.cloudflare.com/workers/wrangler/commands/pages/
+Direct Upload guide: https://developers.cloudflare.com/pages/get-started/direct-upload/

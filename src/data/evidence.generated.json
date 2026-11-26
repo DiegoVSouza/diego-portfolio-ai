@@ -211,13 +211,33 @@
       "mode": "live",
       "command": "accounted local operation, phase 027, as recorded in progress.md",
       "exitCode": 0,
-      "commit": "63aaffb3d558af1d5fc5ff5fee85f6dcc148ce5d",
+      "commit": "7491f510236a32d28c92fae9ea9bc2730a4dc3de",
       "path": "docs/harness/progress.md",
       "repo": "https://github.com/DiegoVSouza/supportops-agents",
-      "recordedAt": "2026-11-09",
+      "recordedAt": "2026-11-23",
       "caveat": {
         "en": "Transport and accounting only. Says nothing about answer quality.",
         "pt": "Só transporte e contabilidade. Nada sobre a qualidade da resposta."
+      }
+    },
+    {
+      "id": "p02-dev-v3",
+      "project": "toolkit",
+      "label": {
+        "en": "P02 v3 model development run",
+        "pt": "Avaliação de desenvolvimento do modelo P02 v3"
+      },
+      "value": "17/24 passed (Wilson 95% 0.5083–0.8509); expected refusals 13/18",
+      "mode": "live",
+      "command": "p02-dev-v3: six-case pilot followed by 18-case remainder",
+      "exitCode": 0,
+      "commit": "83e8d6aab28429ee81cd4b99f2a4be6531251776",
+      "path": "artifacts/evals/live/p02-dev-v3/report.json",
+      "repo": "https://github.com/DiegoVSouza/supportops-ai-toolkit",
+      "recordedAt": "2026-11-25",
+      "caveat": {
+        "en": "Synthetic development split; one trial per case; assistant-authored context and grader. Not a production or generalisation claim. Holdout not opened; human review pending; independent review waived by owner; provider-billed cost unknown.",
+        "pt": "Divisão sintética de desenvolvimento; um ensaio por caso; contexto e avaliador escritos pelo assistente. Não é uma afirmação sobre produção ou generalização. Holdout não aberto; revisão humana pendente; revisão independente dispensada pelo dono; custo cobrado pelo provedor desconhecido."
       }
     },
     {

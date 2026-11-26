@@ -1,0 +1,4 @@
+Command: restore screenshot backup and verify SHA-256 against screenshots-before.txt
+Exit code: 1
+
+First attempt failed before copying because the parser retained a leading space in each relative path (` artifacts/...`). The corrected command trimmed the parsed path, restored from the lab-local ignored backup, and verified all 18 hashes; see screenshots-restored-final.txt.

@@ -11,7 +11,7 @@ export const detail: CaseDetail = {
     problem: t("A tool call needs a schema, a bound and a refusal path before a model can act on it.", "Uma chamada de ferramenta precisa de schema, limite e caminho de recusa antes de um modelo agir sobre ela."),
     role: t("I designed the library and its adversarial suite.", "Projetei a biblioteca e a suíte adversarial."),
     stack: "Python (standard library only)",
-    result: t("The locked fake gate passes: {ev:p02-tests}.", "O gate fake travado passa: {ev:p02-tests}."),
+    result: t("The locked fake gate passes: {ev:p02-tests}. The development run scored {ev:p02-dev-v3}; model-quality acceptance remains pending.", "O gate fake travado passa: {ev:p02-tests}. A avaliação de desenvolvimento marcou {ev:p02-dev-v3}; a aceitação da qualidade do modelo segue pendente."),
   },
   decisions: [
     {
@@ -27,10 +27,10 @@ export const detail: CaseDetail = {
       rejected: t("Logging a warning when a limit is passed.", "Registrar um aviso quando um limite é ultrapassado."),
     },
   ],
-  measured: ["p02-tests"],
+  measured: ["p02-tests", "p02-dev-v3"],
   notMeasured: [
-    t("Model quality. The evals run on fixtures.", "Qualidade de modelo. Os evals rodam sobre fixtures."),
-    t("Adversarial coverage against a real model.", "Cobertura adversarial contra um modelo real."),
+    t("Accepted model quality or production generalisation. The single-trial development result is below the quality gate.", "Qualidade de modelo aprovada ou generalização em produção. O resultado de desenvolvimento, com um ensaio por caso, ficou abaixo do gate de qualidade."),
+    t("External retrieval quality and tenant isolation; only local synthetic retrieval contracts are tested.", "Qualidade de recuperação externa e isolamento entre tenants; só contratos de recuperação local sintética foram testados."),
   ],
   failures: [
     {

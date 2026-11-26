@@ -1,0 +1,1 @@
+PASS: 18 source and backup hashes match the pre-gate inventory

@@ -1,0 +1,26 @@
+catalog: PASS
+evidence: PASS (24 records)
+flows: PASS (9 flows, paths checked at the pins)
+
+ RUN  v5.0.5 C:/estudo/Golpe/lab/projects/p07
+
+ ❯ src/rules.test.ts (15 tests | 1 failed) 1101ms
+   ❯ numbers need evidence (EV-001, EV-003) (7)
+     × no digit in case text outside an evidence token 211ms
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  1 failed | 129 passed (130)
+   Start at  21:24:12
+   Duration  19.64s (environment 71%, setup 23%, tests 3%, import 1%, transform 1%, worker 1%)
+
+Environment  jsdom was created 19 times · 171.28s total, 71% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+lint: exit 0
+typecheck: exit 0
+catalog:check: exit 0
+evidence:check: exit 0
+flow:check: exit 0
+test: exit 1
+check-fast: FAIL, run npm run test and fix the first error

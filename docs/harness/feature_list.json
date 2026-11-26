@@ -7,8 +7,8 @@
         "DATA-001",
         "DATA-002"
       ],
-      "status": "PASS_LOCAL",
-      "evidence": ".planning/phases/001-portfolio/VERIFY.md; artifacts/evidence/portfolio-001/check-fast.txt"
+      "status": "PASS_LOCAL; PASS_PHASE_018",
+      "evidence": ".planning/phases/001-portfolio/VERIFY.md; .planning/phases/018-catalog-refresh/VERIFY.md; artifacts/evidence/catalog-p02-v3-018/check-fast-green.txt"
     },
     {
       "id": "portfolio-pages",
@@ -35,7 +35,7 @@
       "description": "Hosting and public URL on Cloudflare Pages",
       "requirement_ids": [],
       "status": "PASS_PAGES_DEPLOYED_CLEAN_TREE",
-      "evidence": "artifacts/evidence/portfolio-w7b/deploy-pages.txt; 2026-11-02 deploy of commit b99b03f with dirty=false, recorded in the lab repository at artifacts/evidence/pages/"
+      "evidence": "artifacts/evidence/portfolio-w7b/deploy-pages.txt; 2026-11-02 deploy of commit b99b03f with dirty=false, recorded in the lab repository at artifacts/evidence/pages/; .planning/phases/018-catalog-refresh/VERIFY.md"
     },
     {
       "id": "portfolio-design-system",
@@ -118,8 +118,8 @@
       "id": "portfolio-full-gate",
       "description": "Full local gate (lint, types, unit, build, budget, 50 browser tests) on the current head",
       "requirement_ids": [],
-      "status": "PASS_LOCAL_FULL_GATE; PASS_HOSTED_CI",
-      "evidence": "artifacts/evidence/status-truth/F7-p07-check-full-after-landing-fix.txt; artifacts/evidence/status-truth/F7-p07-hosted-ci.txt"
+      "status": "PASS_LOCAL_FULL_GATE; PASS_HOSTED_CI; PHASE_018_LOCAL_FULL_GATE",
+      "evidence": "artifacts/evidence/status-truth/F7-p07-check-full-after-landing-fix.txt; artifacts/evidence/status-truth/F7-p07-hosted-ci.txt; artifacts/evidence/catalog-p02-v3-018/check-full.txt"
     },
     {
       "id": "public-e2e-after-deploy",

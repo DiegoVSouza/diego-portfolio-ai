@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-11-25 phase 018: refreshed the portfolio catalog from P02's completed development run (17/24; Wilson 95% 0.5083–0.8509; expected refusals 13/18). Model-quality acceptance and external retrieval/tenant isolation remain incomplete; provider-billed cost is unknown and the 72-call development allocation is exhausted. Fast gate: 130 unit tests, lint/types/catalog/evidence/flows checks passed. Full gate: build and bundle budget passed (worst route 69.2 KB gzip of 100 KB; scene chunk 173.6 KB of 500 KB), 64 browser tests passed. All 18 pre-existing modified screenshots were restored byte-for-byte and rechecked. Evidence: `artifacts/evidence/catalog-p02-v3-018/`. Pages publication is authorized by the owner and pending final commit/deploy verification.
+
 - 2026-11-04 phase 009 follow-up: propagated P03's narrowed Fly trace claim and pending exception-log privacy review into the generated catalog and readable seals. Full local gate exited 0; output: `artifacts/evidence/catalog-scope-009/followup-full.txt`. No deploy.
 
 - 2026-11-04 phase 009: catalog generation excludes explicit OUT_OF_SCOPE entries, so P08's Three.js exclusion does not become an open package obligation. Refreshed lab triage status and readable pending-review axis. Full gate attempt 1 exited 0, including 60 browser tests and scope regression; evidence: `artifacts/evidence/catalog-scope-009/`. No deployment.

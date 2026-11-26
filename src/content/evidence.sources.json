@@ -212,6 +212,27 @@
     }
   },
   {
+    "id": "p02-dev-v3",
+    "project": "toolkit",
+    "repo": "p02",
+    "path": "artifacts/evals/live/p02-dev-v3/report.json",
+    "extract": {
+      "kind": "json",
+      "template": "{live_model.passed}/{live_model.trials} passed (Wilson 95% {live_model.wilson95.0:4}–{live_model.wilson95.1:4}); expected refusals {safety.correct_refusal.correct}/{safety.correct_refusal.expected}"
+    },
+    "mode": "live",
+    "label": {
+      "en": "P02 v3 model development run",
+      "pt": "Avaliação de desenvolvimento do modelo P02 v3"
+    },
+    "command": "p02-dev-v3: six-case pilot followed by 18-case remainder",
+    "exitCode": 0,
+    "caveat": {
+      "en": "Synthetic development split; one trial per case; assistant-authored context and grader. Not a production or generalisation claim. Holdout not opened; human review pending; independent review waived by owner; provider-billed cost unknown.",
+      "pt": "Divisão sintética de desenvolvimento; um ensaio por caso; contexto e avaliador escritos pelo assistente. Não é uma afirmação sobre produção ou generalização. Holdout não aberto; revisão humana pendente; revisão independente dispensada pelo dono; custo cobrado pelo provedor desconhecido."
+    }
+  },
+  {
     "id": "p03-tests",
     "project": "observability",
     "repo": "p03",

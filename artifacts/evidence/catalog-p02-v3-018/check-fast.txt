@@ -1,0 +1,6 @@
+catalog: PASS
+lint: exit 0
+typecheck: exit 0
+catalog:check: exit 0
+evidence:check: exit 1
+check-fast: FAIL, run npm run evidence:check and fix the first error
