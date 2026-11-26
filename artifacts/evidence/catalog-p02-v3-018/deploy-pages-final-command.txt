@@ -1,0 +1,6 @@
+Command: npm exec -- wrangler pages deploy dist --project-name=diego-portfolio-ai --branch=main --commit-hash=debec05 --commit-message="feat(p07): track dirty-tree Pages deployment state" --commit-dirty
+Target: Cloudflare Pages production, project diego-portfolio-ai, branch main
+Workspace state: dirty=true because 18 pre-existing modified screenshots were preserved and excluded from the commit; the built site artifact came from commit debec05.
+Output: deploy-pages-final.txt
+Exit code: 0 (deploy-pages-final-exit-code.txt)
+Production route checks: production-route-check-final.txt (exit 0)
