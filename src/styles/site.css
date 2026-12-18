@@ -356,12 +356,17 @@ a:not(.btn):hover { color: var(--paper); text-decoration-thickness: 3px; }
   html[data-stage="3d"] .sc-links { max-height: 60px; overflow: hidden; }
 }
 
-/* Narrower screen with the scene running: the cards stay in the page flow, readable at full width, and each one after the first opens a
-   window onto the city above it, so the ride between two stops is seen. The first stop keeps its place, so nothing moves on screen when the scene starts. */
+/* Narrower screen with the scene running: a stage and a panel. The city is a fixed stage over the top of the screen and the cards scroll in the
+   panel under it, so text never sits on the scene and the scene is never behind a card. A card that scrolls up passes under the stage's edge.
+   Each stop fills the panel, so the camera rests on one sign while its card is read and flies to the next between two cards. The scene
+   reads the stage's height from the canvas (src/scene/scene.ts), so this rule is the one place that sets it. */
 @media (max-width: 1199px) {
-  html[data-stage="3d"] [data-page="home"].wrap > section.stop + section.stop { padding-top: 62svh; }
-  /* Over a full-width card three buttons cover its text. Only the motion switch stays (it stops the moving scene); quality is automatic and
-     the half-tone keeps its stored choice and the h key. */
+  html[data-stage="3d"] { --stage-h: 46svh; }
+  html[data-stage="3d"] .scene { height: var(--stage-h); bottom: auto; z-index: calc(var(--z-content) + 1); box-shadow: 0 3px 0 var(--red); }
+  html[data-stage="3d"] [data-page="home"].wrap { padding-top: var(--stage-h); }
+  html[data-stage="3d"] [data-page="home"].wrap > section.stop { min-height: calc(100svh - var(--stage-h)); margin: 0; padding: 20px 0 28px; }
+  /* The motion switch sits on the stage's bottom corner, off the text. Quality is automatic and the half-tone keeps its stored choice and the h key. */
+  html[data-stage="3d"] .scene-controls { top: calc(var(--stage-h) - 56px); bottom: auto; }
   .scene-controls [data-control] { display: none; }
 }
 

@@ -125,8 +125,15 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
   let fov = 58;
   let active = -1;
   let width = 0;
+  /** The viewport's height: the scroll arithmetic uses it. */
   let height = 0;
+  /** The drawn height: the viewport, or on a narrow screen the stage over its top (src/styles/site.css). */
+  let drawHeight = 0;
+  /** The stage's height when the scene is a stage over the panel, else 0. */
+  let stage = 0;
   let centers: number[] = [];
+  /** Under the stage, how far past each station the camera still rests: until the stop's card has scrolled through the panel. Else 0. */
+  let holds: number[] = [];
   let last = performance.now();
   let settleTimer = 0;
   let glitch = 0;
@@ -371,12 +378,12 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
     // A phone-sized or touch screen renders at most one device pixel per CSS pixel: its GPU pays for every pixel of three full-screen passes.
     const dpr = Math.min(window.devicePixelRatio || 1, small ? 1 : 1.25) * quality.scale;
     renderer.setPixelRatio(dpr);
-    renderer.setSize(width, height, false);
+    renderer.setSize(width, drawHeight, false);
     trafficRenderer.setPixelRatio(dpr);
-    trafficRenderer.setSize(width, height, false);
+    trafficRenderer.setSize(width, drawHeight, false);
     post.composer.setPixelRatio(dpr);
-    post.composer.setSize(width, height);
-    post.halftone.uniforms.res!.value.set(width * dpr, height * dpr);
+    post.composer.setSize(width, drawHeight);
+    post.halftone.uniforms.res!.value.set(width * dpr, drawHeight * dpr);
     post.halftone.uniforms.cell!.value = 5 * dpr;
   };
   // A device that looks weak starts a step down; the adaptive loop then raises or lowers it from the real frame time.
@@ -392,15 +399,23 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
   const measure = () => {
     width = window.innerWidth;
     height = window.innerHeight;
-    camera.aspect = width / height;
+    // The canvas is shorter than the viewport only when the stylesheet makes it the stage over the panel.
+    const drawn = canvas.getBoundingClientRect().height;
+    stage = !hanging() && drawn > 0 && drawn < height - 1 ? drawn : 0;
+    drawHeight = stage || height;
+    camera.aspect = width / drawHeight;
     camera.updateProjectionMatrix();
     applyScale();
     const found = new Map<string, number>();
+    const reach = new Map<string, number>();
     cards.length = 0;
     document.querySelectorAll<HTMLElement>("[data-stop]").forEach((el) => {
       const r = el.getBoundingClientRect();
-      const y = r.top + window.scrollY + r.height / 2;
+      // A stop's station is the scroll line (viewport middle) at which the camera rests there. Under the stage that is when the stop's top
+      // meets the stage's edge, so its card starts the panel; elsewhere it is the section's middle.
+      const y = stage ? r.top + window.scrollY - stage + height / 2 : r.top + window.scrollY + r.height / 2;
       found.set(el.dataset.stop ?? "", y);
+      reach.set(el.dataset.stop ?? "", stage ? Math.max(0, r.height - (height - stage)) : 0);
       el.dataset.stationY = String(Math.round(y));
     });
     options.stops.forEach((stop, k) => {
@@ -414,8 +429,11 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
     if (ys.length === count) {
       centers = [];
       for (const y of ys) centers.push(Math.max(y, (centers.at(-1) ?? -Infinity) + 1));
+      // A hold never reaches the next station: at least a quarter of the gap is left for the flight.
+      holds = options.stops.map((d, i) => Math.min(reach.get(d.id) ?? 0, i < count - 1 ? (centers[i + 1]! - centers[i]!) * 0.75 : 0));
     } else {
       centers = options.stops.map((_, i) => height / 2 + (maxScroll * 0.92 * i) / Math.max(1, count - 1));
+      holds = centers.map(() => 0);
     }
     dirty = true;
   };
@@ -430,7 +448,9 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
     const flight = document.documentElement.dataset.flight === "1";
     for (let i = 0; i < count - 1; i += 1) {
       if (y <= cs[i + 1]!) {
-        const f = (y - cs[i]!) / Math.max(1, cs[i + 1]! - cs[i]!);
+        const from = cs[i]! + (holds[i] ?? 0);
+        if (y <= from) return i;
+        const f = (y - from) / Math.max(1, cs[i + 1]! - from);
         if (flight) return i + f;
         return i + (f < DWELL ? 0 : f > 1 - DWELL ? 1 : smooth((f - DWELL) / (1 - 2 * DWELL)));
       }
@@ -645,7 +665,7 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
         if (-projected.z < 2) near3 = false;
         projected.copy(corners[i]!).project(camera);
         quad[i * 2] = ((projected.x + 1) / 2) * width;
-        quad[i * 2 + 1] = ((1 - projected.y) / 2) * height;
+        quad[i * 2 + 1] = ((1 - projected.y) / 2) * drawHeight;
       }
       if (!near3) {
         hide();

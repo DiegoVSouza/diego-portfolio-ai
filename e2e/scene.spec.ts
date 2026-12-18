@@ -89,7 +89,7 @@ test("the scene stays off pages that do not use it", async ({ page }) => {
   await expect(page.locator("canvas.scene")).toHaveCount(0);
 });
 
-test("MOBILE-3D (phase 021): a portrait screen runs the scene behind cards that stay in the flow, with only the motion switch", async ({ browser }) => {
+test("MOBILE-3D (phase 022): a portrait screen runs the scene as a stage over the top and the cards in the panel under it, with only the motion switch", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
   const page = await context.newPage();
   const problems = watch(page);
@@ -100,6 +100,19 @@ test("MOBILE-3D (phase 021): a portrait screen runs the scene behind cards that 
   await expect(canvas).toHaveAttribute("data-cards", "flow");
   // The cards are never hung, hidden or made inert by the scene on a narrow screen.
   expect(await page.locator(".stop-card").evaluateAll((els) => els.filter((e) => (e as HTMLElement).inert || (e as HTMLElement).style.getPropertyValue("--m") !== "").length)).toBe(0);
+  // The stage covers the top of the screen only, and at rest on each stop the stop's card starts under the stage's edge, never behind it.
+  const stage = await canvas.evaluate((el) => el.getBoundingClientRect().height);
+  expect(stage).toBeGreaterThan(200);
+  expect(stage).toBeLessThan(800 * 0.6);
+  const stations = await page.locator("[data-page='home'] section.stop").evaluateAll((els) => els.map((e) => Number((e as HTMLElement).dataset.stationY)));
+  for (const [i, station] of stations.entries()) {
+    if (station - 400 <= 0) continue;
+    await page.evaluate((y) => window.scrollTo(0, y), station - 400);
+    const cardTop = await page.locator("[data-page='home'] section.stop .stop-card").nth(i).evaluate((el) => el.getBoundingClientRect().top);
+    expect(cardTop, `stop ${i}`).toBeGreaterThanOrEqual(stage - 1);
+  }
+  const motionTop = await page.getByRole("button", { name: /^Motion$/ }).evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(motionTop).toBeLessThanOrEqual(stage + 1);
   await expect(page.getByRole("button", { name: /^Motion$/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Halftone" })).toBeHidden();
   expect(problems).toEqual([]);

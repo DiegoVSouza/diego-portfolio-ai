@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
  * MOBILE_PERF_FORCE_PORTRAIT=1 stubs the portrait media query to false, so the scene can be measured in portrait on a build
  * that still gates it off.
  */
-const evidence = "artifacts/evidence/mobile-3d-021";
+const evidence = "artifacts/evidence/mobile-3d-022";
 const label = process.env.MOBILE_PERF_LABEL ?? "adhoc";
 const SECONDS = 20;
 
@@ -81,25 +81,25 @@ for (const orientation of ["portrait", "landscape"] as const) {
   });
 }
 
-test("MOBILE-3D: a portrait phone sees the city through the window between two stops, and the cards stay readable in the flow", async ({ browser }) => {
+test("MOBILE-3D: a portrait phone sees the sign on the stage and reads the card in the panel under it", async ({ browser }) => {
   const context = await browser.newContext({ ...devices["Pixel 7"] });
   await context.route("**/api/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ state: "asleep", startAvailable: false, runs: [] }) }));
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.locator("canvas.scene.on")).toBeVisible({ timeout: 25_000 });
   await expect(page.locator("canvas.scene")).toHaveAttribute("data-cards", "flow");
-  // The second stop opens a window onto the city: scroll so the window fills the screen, then wait for the camera to settle.
+  // Rest on the second stop (its station), then wait for the camera to settle on its sign.
   const second = page.locator("[data-page='home'] section.stop").nth(1);
-  const top = await second.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-  await page.evaluate((y) => window.scrollTo(0, y), top);
+  const station = await second.evaluate((el) => Number((el as HTMLElement).dataset.stationY));
+  await page.evaluate((y) => window.scrollTo(0, y - window.innerHeight / 2), station);
   await page.waitForTimeout(2500);
   mkdirSync(evidence, { recursive: true });
   await page.screenshot({ path: `${evidence}/window-portrait.png` });
   // No card is inert or hidden by the scene in the flow layout.
   const inert = await page.locator(".stop-card").evaluateAll((els) => els.filter((e) => (e as HTMLElement).inert || getComputedStyle(e).opacity === "0").length);
   expect(inert).toBe(0);
-  const card = second.locator(".stop-card");
-  await card.scrollIntoViewIfNeeded();
+  // Read on: further down the card the stage still shows the same sign.
+  await page.evaluate(() => window.scrollBy(0, 220));
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${evidence}/card-portrait.png` });
   await context.close();
