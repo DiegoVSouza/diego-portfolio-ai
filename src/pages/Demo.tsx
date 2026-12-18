@@ -161,7 +161,7 @@ export function DemoPanel({ embedded = false }: { embedded?: boolean }) {
         </p>
         <p className="cta">
           {awake ? (
-            <a className="btn btn-big" href={status!.consoleUrl!} rel="noopener noreferrer">{t.openDemo} ↗</a>
+            <a className="btn btn-big" href={status!.consoleUrl!} target="_blank" rel="noopener noreferrer" aria-label={`${t.openDemo} (${t.newTab})`}>{t.openDemo} ↗</a>
           ) : (
             <Button onClick={() => void start()} disabled={!canStart} disabledReason={canStart ? undefined : !status?.startAvailable ? t.demoNoWake : !token ? t.demoNeedChallenge : undefined}>{t.demoStart}</Button>
           )}

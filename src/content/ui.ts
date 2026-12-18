@@ -30,6 +30,7 @@ export interface Strings {
   band: string[];
   heroSteps: string[];
   openDemo: string;
+  newTab: string;
   tryNow: string;
   copy: string;
   copied: string;
@@ -223,6 +224,7 @@ const en: Strings = {
   heroCtaSecond: "Read the flagship case",
   band: ["verify", "evidence", "pending stays pending", "trace every step"],
   openDemo: "Open live demo",
+  newTab: "opens in a new tab",
   tryNow: "Try it now",
   copy: "Copy",
   copied: "Copied",
@@ -431,6 +433,7 @@ const pt: Strings = {
   heroCtaSecond: "Ler o case principal",
   band: ["verificar", "evidência", "pendente continua pendente", "rastreie cada passo"],
   openDemo: "Abrir demo ao vivo",
+  newTab: "abre em uma nova guia",
   tryNow: "Teste agora",
   copy: "Copiar",
   copied: "Copiado",
