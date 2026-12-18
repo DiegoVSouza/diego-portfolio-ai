@@ -24,8 +24,8 @@ Status: COMPLETE locally (2026-12-18). Not published; device FPS not measured.
 | Full gate (`python scripts/check_full.py`): 130 unit, 65 browser incl. axe EN/PT at 360/1000, bundle | exit 0 | PASS; worst route 69.5/100 KB gzip | `check-full.txt`, `check-full-exit-code.txt` |
 | User-modified screenshots | restored byte for byte | 18/18 identical | this session |
 | Device FPS on a real phone | owner reading | NOT MEASURED | — |
-| Pages publish | owner go | PENDING | — |
+| Pages publish (owner go 2026-12-18) | build, deploy and compare exit 0 | PASS; 122 files matched, 0 differed at https://diego-portfolio-ai.pages.dev | `publish-build.txt`, `publish-deploy.txt`, `publish-compare.txt` |
 
-All frame times are emulated: Playwright Chrome, Pixel 7 profile, CPU throttled 4x over CDP, host GPU (NVIDIA RTX 5060 Ti through ANGLE D3D11). They show the CPU path, not a phone GPU; the GPU-side savings (pixel ratio 1.0, one WebGL context, no 606 KB model) are by construction, not measured. `SCENE-005` stays `DEVICE_FPS_NOT_MEASURED`, and the feature record changes only after the publish.
+All frame times are emulated: Playwright Chrome, Pixel 7 profile, CPU throttled 4x over CDP, host GPU (NVIDIA RTX 5060 Ti through ANGLE D3D11). They show the CPU path, not a phone GPU; the GPU-side savings (pixel ratio 1.0, one WebGL context, no 606 KB model) are by construction, not measured. `SCENE-005` stays `DEVICE_FPS_NOT_MEASURED`, and the feature record names the publish evidence.
 
 Lighthouse mobile was not re-run in this phase.
