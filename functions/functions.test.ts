@@ -63,6 +63,16 @@ describe("GET /api/status", () => {
     expect(body.startAvailable).toBe(false);
     expect(body.accounts).toEqual([]);
   });
+
+  it("publishes only the dedicated demo account and ignores unrelated fields", async () => {
+    const { fetcher } = fakeNetwork({});
+    const DEMO_ACCOUNTS = JSON.stringify([
+      { user: "agent-a", password: "legacy-placeholder" },
+      { user: "demo", password: "synthetic-placeholder", extra: "unpublished" },
+    ]);
+    const body = await (await status({ request: new Request("https://x.test"), env: env({ DEMO_ACCOUNTS }) }, fetcher)).json();
+    expect(body.accounts).toEqual([{ user: "demo", role: "demo", password: "synthetic-placeholder" }]);
+  });
 });
 
 describe("POST /api/demo/start", () => {

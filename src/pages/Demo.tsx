@@ -35,7 +35,7 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T | null> 
 }
 
 /** Loads the Turnstile widget. The script is requested only here, on /demo/, and only when a site key exists. */
-function useTurnstile(siteKey: string | null | undefined, onToken: (token: string) => void) {
+function useTurnstile(siteKey: string | null | undefined, onToken: (token: string) => void, attempt: number) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!siteKey || !box.current) return;
@@ -56,7 +56,7 @@ function useTurnstile(siteKey: string | null | undefined, onToken: (token: strin
     return () => {
       if (id && w.turnstile) w.turnstile.remove(id);
     };
-  }, [siteKey, onToken]);
+  }, [siteKey, onToken, attempt]);
   return box;
 }
 
@@ -69,6 +69,7 @@ export function DemoPanel({ embedded = false }: { embedded?: boolean }) {
   const [token, setToken] = useState("");
   const [waking, setWaking] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [challengeAttempt, setChallengeAttempt] = useState(0);
   const H = embedded ? "h3" : "h2";
   const Sub = embedded ? "h4" : "h3";
   const hClass = embedded ? "sub-h" : "section-h";
@@ -123,11 +124,13 @@ export function DemoPanel({ embedded = false }: { embedded?: boolean }) {
     if (waking && elapsed > EXPECTED_WAKE_SECONDS * 3) {
       setWaking(false);
       setFailed(true);
+      setToken("");
+      setChallengeAttempt((attempt) => attempt + 1);
     }
   }, [waking, elapsed]);
 
   const onToken = useCallback((value: string) => setToken(value), []);
-  const widget = useTurnstile(status?.turnstileSiteKey, onToken);
+  const widget = useTurnstile(status?.turnstileSiteKey, onToken, challengeAttempt);
 
   const start = async () => {
     setFailed(false);
@@ -138,6 +141,8 @@ export function DemoPanel({ embedded = false }: { embedded?: boolean }) {
     } catch {
       setWaking(false);
       setFailed(true);
+      setToken("");
+      setChallengeAttempt((attempt) => attempt + 1);
     }
   };
 
@@ -152,13 +157,33 @@ export function DemoPanel({ embedded = false }: { embedded?: boolean }) {
   }
 
   const awake = state === "awake" && Boolean(status?.consoleUrl);
+  const account = status?.accounts?.find((item) => item.user === "demo");
   return (
     <>
       <section aria-labelledby="live-h" className="demo-hero">
         <H id="live-h" className={hClass}>{t.tryNow}</H>
         <p role="status" className="demo-state">
-          <StatusSeal kind={state === "awake" ? "full" : state === "asleep" ? "none" : "partial"} label={!loaded ? "…" : state === "awake" ? t.demoAwake : state === "asleep" ? t.demoAsleep : t.demoUnknown} />
+          <StatusSeal kind={state === "awake" ? "full" : state === "asleep" ? "none" : "partial"} label={!loaded ? t.demoChecking : waking || state === "waking" ? t.demoWaking : state === "awake" ? t.demoAwake : state === "asleep" ? t.demoAsleep : t.demoUnknown} />
         </p>
+        {awake && (
+          <>
+            <Sub className="sub-h">{t.demoAccounts}</Sub>
+            {account ? (
+              <>
+                <p className="sub">{t.accountsReady}</p>
+                <ul className="accounts">
+                  <li className="account">
+                    <span className="account-role">{t.demoUsername}</span>
+                    <span className="account-field"><code>{account.user}</code><CopyButton value={account.user} label={t.copy} done={t.copied} /></span>
+                    <span className="account-role">{t.demoPassword}</span>
+                    <span className="account-field"><code>{account.password}</code><CopyButton value={account.password} label={t.copy} done={t.copied} /></span>
+                  </li>
+                </ul>
+              </>
+            ) : <p className="surface-text">{t.demoAccountsBody}</p>}
+          </>
+        )}
+        {!awake && <div ref={widget} />}
         <p className="cta">
           {awake ? (
             <a className="btn btn-big" href={status!.consoleUrl!} target="_blank" rel="noopener noreferrer" aria-label={`${t.openDemo} (${t.newTab})`}>{t.openDemo} ↗</a>
@@ -166,7 +191,6 @@ export function DemoPanel({ embedded = false }: { embedded?: boolean }) {
             <Button onClick={() => void start()} disabled={!canStart} disabledReason={canStart ? undefined : !status?.startAvailable ? t.demoNoWake : !token ? t.demoNeedChallenge : undefined}>{t.demoStart}</Button>
           )}
         </p>
-        {!awake && <div ref={widget} />}
         {waking && (
           <WakeNotice
             service="demo"
@@ -177,34 +201,12 @@ export function DemoPanel({ embedded = false }: { embedded?: boolean }) {
             labels={{ waking: (s, e, x) => `${s}: ${e}s / ~${x}s`, failed: (s) => s, retry: "Retry" }}
           />
         )}
-        {failed && (
-          <p className="surface-text" role="alert">
-            {t.demoUnknown} <Button variant="secondary" size="sm" onClick={() => void start()}>{t.demoStart}</Button>
-          </p>
-        )}
-        <Sub className="sub-h">{t.demoAccounts}</Sub>
-        {status?.accounts && status.accounts.length > 0 ? (
-          <>
-            <p className="sub">{t.accountsReady}</p>
-            <ul className="accounts">
-              {status.accounts.map((a) => (
-                <li key={a.user} className="account">
-                  <span className="account-role">{a.role}</span>
-                  <span className="account-field"><code>{a.user}</code><CopyButton value={a.user} label={t.copy} done={t.copied} /></span>
-                  <span className="account-field"><code>{a.password}</code><CopyButton value={a.password} label={t.copy} done={t.copied} /></span>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p className="surface-text">{t.demoAccountsBody}</p>
-        )}
+        {failed && <p className="surface-text" role="alert">{t.demoWakeFailed}</p>}
         <p className="sub">{t.demoPublic}</p>
       </section>
 
       <section aria-labelledby="demo-tour-h">
         <H id="demo-tour-h" className={hClass}>{t.demoTour}</H>
-        <p className="sub">{t.tourHint}</p>
         <ol className="tour">
           {t.demoSteps.map(([title, body], i) => (
             <li key={title}>

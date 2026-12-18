@@ -35,7 +35,8 @@ export interface Strings {
   copy: string;
   copied: string;
   accountsReady: string;
-  tourHint: string;
+  demoUsername: string;
+  demoPassword: string;
   techDetails: string;
   testsEvidence: string;
   portfolioTitle: string;
@@ -125,6 +126,9 @@ export interface Strings {
   demoAsleep: string;
   demoAwake: string;
   demoUnknown: string;
+  demoChecking: string;
+  demoWaking: string;
+  demoWakeFailed: string;
   demoStart: string;
   demoStartWhy: string;
   demoNoWake: string;
@@ -228,8 +232,9 @@ const en: Strings = {
   tryNow: "Try it now",
   copy: "Copy",
   copied: "Copied",
-  accountsReady: "Ready to use. Sign in with one of these accounts.",
-  tourHint: "Click a step to read it.",
+  accountsReady: "Use this account in both console tabs.",
+  demoUsername: "Username",
+  demoPassword: "Password",
   techDetails: "Technical details",
   testsEvidence: "Tests and evidence",
   portfolioTitle: "An interactive portfolio",
@@ -327,11 +332,14 @@ const en: Strings = {
   demoAsleep: "Asleep. Opening this page did not wake anything.",
   demoAwake: "Awake and ready.",
   demoUnknown: "Status unavailable right now.",
+  demoChecking: "Checking demo availability…",
+  demoWaking: "Starting the demo…",
+  demoWakeFailed: "The demo did not start. Complete the verification again and retry.",
   demoStart: "Start live demo",
   demoStartWhy: "Starting wakes the services in order and takes a short while.",
   demoNoWake: "Waking is not available right now: the live status did not load, or the demo is paused. Try again in a moment.",
   demoNeedChallenge: "Confirm that you are human above to enable the button.",
-  demoAccounts: "Demo accounts",
+  demoAccounts: "Demo account",
   sceneLabel: "Background scene",
   metroLabel: "Project line",
   metroPrev: "Previous project",
@@ -367,15 +375,12 @@ const en: Strings = {
   sceneQualityHigh: "high",
   sceneQualityLow: "low",
   sceneMotion: "Motion",
-  demoAccountsBody: "The demo accounts load from the live status. If none appear, the status did not load (JavaScript is off, or the demo is paused). Entries you create are public and temporary.",
-  demoTour: "Guided tour",
+  demoAccountsBody: "The demo account is unavailable right now. Refresh the page to check again.",
+  demoTour: "Follow a refund from analysis to decision",
   demoSteps: [
-    ["Sign in as the agent", "Use the demo agent account in the console."],
-    ["Create a ticket", "Write one, or pick a sample."],
-    ["Run triage on the real model", "Four agents answer, each step with its latency, tokens and model."],
-    ["Request a refund", "The model proposes; the gate turns it into an approval."],
-    ["Sign in as the approver and approve", "A second person decides."],
-    ["Try to approve your own refund", "The requester is refused."],
+    ["Analyze a duplicate charge", "In Atendimento, choose Analisar cobrança. Read the proposed answer and its sources."],
+    ["Make a decision", "Open Revisar reembolso and check the amount in Aprovações. Confirm approval or decline the request."],
+    ["Check the outcome", "Choose Ver resultado do caso. The console shows when the simulated refund is recorded."],
   ],
   demoRuns: "Recent live runs",
   demoRunsEmpty: "No live run to show right now. Each run that happens appears here with every step, its model, latency, tokens and cost estimate.",
@@ -437,8 +442,9 @@ const pt: Strings = {
   tryNow: "Teste agora",
   copy: "Copiar",
   copied: "Copiado",
-  accountsReady: "Pronto para usar. Entre com uma destas contas.",
-  tourHint: "Clique num passo para ler.",
+  accountsReady: "Use esta conta nas duas abas do console.",
+  demoUsername: "Usuário",
+  demoPassword: "Senha",
   techDetails: "Detalhes técnicos",
   testsEvidence: "Testes e evidências",
   portfolioTitle: "Um portfólio interativo",
@@ -536,11 +542,14 @@ const pt: Strings = {
   demoAsleep: "Dormindo. Abrir esta página não acordou nada.",
   demoAwake: "Acordada e pronta.",
   demoUnknown: "Estado indisponível agora.",
+  demoChecking: "Consultando a disponibilidade da demo…",
+  demoWaking: "Iniciando a demo…",
+  demoWakeFailed: "A demo não iniciou. Faça a verificação de novo e tente iniciar.",
   demoStart: "Iniciar demo ao vivo",
   demoStartWhy: "Iniciar acorda os serviços em ordem e leva um tempo curto.",
   demoNoWake: "Acordar não está disponível agora: o status ao vivo não carregou, ou o demo está pausado. Tente de novo em instantes.",
   demoNeedChallenge: "Confirme acima que você é humano para habilitar o botão.",
-  demoAccounts: "Contas de demo",
+  demoAccounts: "Conta da demo",
   sceneLabel: "Cena de fundo",
   metroLabel: "Linha dos projetos",
   metroPrev: "Projeto anterior",
@@ -576,15 +585,12 @@ const pt: Strings = {
   sceneQualityHigh: "alta",
   sceneQualityLow: "baixa",
   sceneMotion: "Movimento",
-  demoAccountsBody: "As contas do demo vêm do status ao vivo. Se nenhuma aparecer, o status não carregou (JavaScript desligado, ou o demo pausado). O que você criar é público e temporário.",
-  demoTour: "Tour guiado",
+  demoAccountsBody: "A conta da demo está indisponível agora. Atualize a página para consultar de novo.",
+  demoTour: "Acompanhe um reembolso da análise à decisão",
   demoSteps: [
-    ["Entre como agente", "Use a conta de agente do demo no console."],
-    ["Crie um ticket", "Escreva um, ou escolha um exemplo."],
-    ["Rode a triagem no modelo real", "Quatro agentes respondem, cada passo com latência, tokens e modelo."],
-    ["Peça um reembolso", "O modelo propõe; o gate transforma em uma aprovação."],
-    ["Entre como aprovador e aprove", "Uma segunda pessoa decide."],
-    ["Tente aprovar o seu próprio reembolso", "Quem pediu é recusado."],
+    ["Analise uma cobrança duplicada", "Em Atendimento, selecione Analisar cobrança. Confira a resposta sugerida e as fontes consultadas."],
+    ["Decida sobre o pedido", "Abra Revisar reembolso e confira o valor em Aprovações. Confirme a aprovação ou recuse o pedido."],
+    ["Confira o resultado", "Selecione Ver resultado do caso. O console informa quando o reembolso simulado é registrado."],
   ],
   demoRuns: "Execuções live recentes",
   demoRunsEmpty: "Nenhuma execução live para mostrar agora. Cada execução que acontecer aparece aqui com todos os passos, o modelo, a latência, os tokens e a estimativa de custo.",

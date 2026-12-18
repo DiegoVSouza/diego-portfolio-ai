@@ -30,7 +30,11 @@ export async function onRequestGet({ env }: Context<Env>, fetcher: typeof fetch 
   const disabled = (await env.DEMO_KV?.get("autostart_disabled")) === "1";
   const accounts = (() => {
     try {
-      return env.DEMO_ACCOUNTS ? (JSON.parse(env.DEMO_ACCOUNTS) as unknown) : [];
+      const configured: unknown = JSON.parse(env.DEMO_ACCOUNTS ?? "[]");
+      if (!Array.isArray(configured)) return [];
+      const matches = configured.filter((entry) => entry?.user === "demo" && typeof entry.password === "string" && entry.password.trim());
+      if (matches.length !== 1) return [];
+      return [{ role: "demo", user: "demo", password: matches[0].password as string }];
     } catch {
       return [];
     }

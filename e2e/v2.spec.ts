@@ -7,8 +7,8 @@ const status = (state: string) => ({
   consoleUrl: "https://demo.example.test/console",
   startAvailable: true,
   accounts: [
-    { role: "agent", user: "agent@demo.test", password: "demo-pass-1" },
-    { role: "approver", user: "approver@demo.test", password: "demo-pass-2" },
+    { role: "demo", user: "demo", password: "synthetic-demo-password" },
+    { role: "agent", user: "agent@demo.test", password: "legacy-demo-password" },
   ],
 });
 
@@ -18,7 +18,7 @@ async function mockApi(page: Page, state = "awake") {
   await page.route("**/api/runs/latest", (route) => route.fulfill({ json: { runs: [] } }));
 }
 
-test("the demo is ready on arrival: a clear call to action and the accounts with copy buttons", async ({ page }) => {
+test("the demo is ready on arrival with one account and one console link", async ({ page }) => {
   test.skip(Boolean(process.env.PUBLIC_URL), "needs a mocked status");
   await mockApi(page);
   await page.goto("/projects/supportops/#demo");
@@ -26,8 +26,9 @@ test("the demo is ready on arrival: a clear call to action and the accounts with
   await expect(open).toBeVisible();
   await expect(open).toHaveAttribute("href", "https://demo.example.test/console");
   await expect(page.getByRole("link", { name: /^Console$/ })).toHaveCount(0);
-  await expect(page.getByText("agent@demo.test")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Copy" })).toHaveCount(4);
+  await expect(page.getByText("synthetic-demo-password", { exact: true })).toBeVisible();
+  await expect(page.getByText("agent@demo.test")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Copy" })).toHaveCount(2);
   // Heavy details are tucked away until asked for.
   await expect(page.locator(".disclosure", { hasText: "Recent live runs" })).not.toHaveAttribute("open", "");
 });
