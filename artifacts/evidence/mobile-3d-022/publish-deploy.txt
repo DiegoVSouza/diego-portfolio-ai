@@ -1,0 +1,20 @@
+
+ ⛅️ wrangler 4.105.0
+────────────────────
+▲ [WARNING] Warning: Your working directory is a git repo and has uncommitted changes
+
+  To silence this warning, pass in --commit-dirty=true
+
+
+✨ Compiled Worker successfully
+Uploading... (77/123)
+Uploading... (92/123)
+Uploading... (107/123)
+Uploading... (123/123)
+✨ Success! Uploaded 46 files (77 already uploaded) (1.83 sec)
+
+✨ Uploading _headers
+✨ Uploading Functions bundle
+✨ Uploading _routes.json
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://a67e279f.diego-portfolio-ai.pages.dev

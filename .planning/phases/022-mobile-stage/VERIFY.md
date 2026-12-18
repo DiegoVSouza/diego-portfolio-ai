@@ -1,6 +1,6 @@
 # Verify
 
-Status: LOCAL PASS (2026-12-18). Publish PENDING owner go.
+Status: PASS (2026-12-18). Published to Pages after the owner go.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -11,3 +11,4 @@ Status: LOCAL PASS (2026-12-18). Publish PENDING owner go.
 | User-modified screenshots | 18/18 restored byte for byte | this session |
 | Landscape phone (short screen) | not inspected visually; the stage keeps 46svh | — |
 | Device FPS | NOT MEASURED | — |
+| Pages publish (owner go 2026-12-18) | check_fast, build, deploy and compare exit 0; 122 files matched, 0 differed; /, /pt/ and both SupportOps case pages 200 | `artifacts/evidence/mobile-3d-022/publish-*.txt` |
