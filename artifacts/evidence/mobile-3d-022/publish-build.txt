@@ -26,7 +26,7 @@ dist/assets/playfair-display-latin-ext-900-normal-Dl6M2jFN.woff     16.23 kB
 dist/assets/anton-latin-400-normal-Byf51wtH.woff2                   18.61 kB
 dist/assets/courier-prime-latin-400-normal-BbyBr73r.woff2           18.64 kB
 dist/assets/courier-prime-latin-700-normal-D1YCjmaD.woff2           19.34 kB
-dist/.vite/manifest.json                                            21.00 kB │ gzip:   2.59 kB
+dist/.vite/manifest.json                                            21.00 kB │ gzip:   2.58 kB
 dist/assets/playfair-display-latin-900-normal-oSb7_CWx.woff2        22.37 kB
 dist/assets/special-elite-latin-ext-400-normal-ChcxYnmu.woff2       25.19 kB
 dist/assets/playfair-display-latin-900-normal-DypQvTWf.woff         27.39 kB
@@ -49,13 +49,13 @@ dist/assets/building-medium-UWerGeF8.glb                           178.55 kB
 dist/assets/building-sample-013-DlLOG94K.glb                       605.78 kB
 dist/assets/index-C9yzjANZ.css                                      54.93 kB │ gzip:  11.48 kB
 dist/assets/t-C8w94HjU.js                                            0.04 kB │ gzip:   0.06 kB
-dist/assets/Demo-1KjXeRQy.js                                         0.04 kB │ gzip:   0.06 kB
-dist/assets/NotFound-DbCaefcQ.js                                     0.05 kB │ gzip:   0.06 kB
-dist/assets/NotFound-B1Rc8BZJ.js                                     0.24 kB │ gzip:   0.19 kB
-dist/assets/DesignSystem-DZADbEK3.js                                 0.53 kB │ gzip:   0.33 kB
+dist/assets/Demo-r0YHaNeR.js                                         0.04 kB │ gzip:   0.06 kB
+dist/assets/NotFound-CTICS1vA.js                                     0.05 kB │ gzip:   0.06 kB
+dist/assets/NotFound-Du7Ckumx.js                                     0.24 kB │ gzip:   0.19 kB
+dist/assets/DesignSystem-PheMjU4f.js                                 0.53 kB │ gzip:   0.33 kB
 dist/assets/car-s64-_hg6gzbn.js                                      0.54 kB │ gzip:   0.30 kB
-dist/assets/FlowStage-CamWEZNd.js                                    0.67 kB │ gzip:   0.41 kB
-dist/assets/Method-BhLB7Rbs.js                                       0.81 kB │ gzip:   0.45 kB
+dist/assets/FlowStage-BrbzagKB.js                                    0.67 kB │ gzip:   0.41 kB
+dist/assets/Method-Xtq73gPk.js                                       0.81 kB │ gzip:   0.44 kB
 dist/assets/design-system-TxEewK0R.js                                0.87 kB │ gzip:   0.34 kB
 dist/assets/observability-Bfhzod8g.js                                0.90 kB │ gzip:   0.35 kB
 dist/assets/toolkit-B5kkPj5E.js                                      0.90 kB │ gzip:   0.35 kB
@@ -64,18 +64,18 @@ dist/assets/async-vDD5e4tv.js                                        1.35 kB │
 dist/assets/agents-DAl6_6g4.js                                       1.36 kB │ gzip:   0.45 kB
 dist/assets/foundation-Dz_dCOjD.js                                   1.37 kB │ gzip:   0.46 kB
 dist/assets/supportops-wd6pG5ED.js                                   1.41 kB │ gzip:   0.48 kB
-dist/assets/index-Cmt6OmK9.js                                        1.54 kB │ gzip:   0.81 kB
+dist/assets/index-CVigjxqQ.js                                        1.54 kB │ gzip:   0.81 kB
 dist/assets/system-0qNWRxWp.js                                       1.66 kB │ gzip:   0.56 kB
 dist/assets/harness-6Q7rWlld.js                                      2.01 kB │ gzip:   0.85 kB
 dist/assets/observability-DkGWs8cb.js                                2.03 kB │ gzip:   0.88 kB
 dist/assets/toolkit-BckkHv60.js                                      2.07 kB │ gzip:   0.87 kB
 dist/assets/design-system-7bJ1lmZS.js                                2.08 kB │ gzip:   0.92 kB
-dist/assets/Experience-DIxlKihE.js                                   2.14 kB │ gzip:   0.74 kB
+dist/assets/Experience-113-yHxM.js                                   2.14 kB │ gzip:   0.74 kB
 dist/assets/async-YALiho6M.js                                        2.53 kB │ gzip:   0.95 kB
-dist/assets/Palette-Dqj2PWEV.js                                      2.63 kB │ gzip:   1.28 kB
+dist/assets/Palette-Bog6D4rp.js                                      2.63 kB │ gzip:   1.28 kB
 dist/assets/foundation-B4lMOnxz.js                                   2.73 kB │ gzip:   1.11 kB
 dist/assets/agents-D6V2XCmy.js                                       2.95 kB │ gzip:   1.09 kB
-dist/assets/Home-CXbedNqn.js                                         3.33 kB │ gzip:   1.13 kB
+dist/assets/Home-C-ft7TGH.js                                         3.33 kB │ gzip:   1.13 kB
 dist/assets/async-NeZ1-Nq7.js                                        3.35 kB │ gzip:   1.69 kB
 dist/assets/observability-fL1BdbfB.js                                3.62 kB │ gzip:   1.71 kB
 dist/assets/system-BoCwJTrE.js                                       4.05 kB │ gzip:   1.59 kB
@@ -85,21 +85,21 @@ dist/assets/toolkit-B7OPnfQ4.js                                      4.58 kB │
 dist/assets/supportops-BtGreiaV.js                                   4.67 kB │ gzip:   1.76 kB
 dist/assets/design-system-B0gSYjs6.js                                4.76 kB │ gzip:   2.31 kB
 dist/assets/supportops-DsJoTuc3.js                                   7.23 kB │ gzip:   3.31 kB
-dist/assets/Demo-Dxnmd20M.js                                         7.89 kB │ gzip:   3.31 kB
-dist/assets/Evidence-BkLMIIom.js                                     8.51 kB │ gzip:   3.78 kB
-dist/assets/Case-CqdH7GsX.js                                        10.13 kB │ gzip:   3.37 kB
+dist/assets/Demo-BwedBZnG.js                                         7.89 kB │ gzip:   3.31 kB
+dist/assets/Evidence-CnFt39kq.js                                     8.51 kB │ gzip:   3.78 kB
+dist/assets/Case-BoiIMneh.js                                        10.13 kB │ gzip:   3.37 kB
 dist/assets/foundation-B3CHbnBR.js                                  10.84 kB │ gzip:   4.52 kB
 dist/assets/evidence-DnRQFL-j.js                                    17.01 kB │ gzip:   5.66 kB
 dist/assets/gsap-CQ4Bke8s.js                                        69.56 kB │ gzip:  27.29 kB
-dist/assets/Shell-O02rgomx.js                                      148.63 kB │ gzip:  51.61 kB
+dist/assets/Shell-DTTLav-p.js                                      148.66 kB │ gzip:  51.61 kB
 dist/assets/scene-BcJGEOdZ.js                                      685.77 kB │ gzip: 179.45 kB
 
+✓ built in 837ms
 [plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 488ms
 vite v8.3.5 building ssr environment for production...
 transforming...
 ✓ 102 modules transformed.
@@ -144,7 +144,7 @@ dist-ssr/assets/foundation-Dua1AgYh.js      11.30 kB │ gzip:  4.61 kB
 dist-ssr/assets/Demo-DCWRv1NK.js            15.36 kB │ gzip:  4.80 kB
 dist-ssr/assets/Case-CTzxx7Kf.js            20.39 kB │ gzip:  5.05 kB
 dist-ssr/assets/scene-C0VEEIWz.js          109.20 kB │ gzip: 35.73 kB
-dist-ssr/entry-server.js                   190.91 kB │ gzip: 57.45 kB
+dist-ssr/entry-server.js                   190.94 kB │ gzip: 57.45 kB
 
-✓ built in 128ms
+✓ built in 189ms
 prerender: 29 pages written
