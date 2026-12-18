@@ -89,14 +89,19 @@ test("the scene stays off pages that do not use it", async ({ page }) => {
   await expect(page.locator("canvas.scene")).toHaveCount(0);
 });
 
-test("a portrait screen keeps the level 1 background and mounts no canvas", async ({ browser }) => {
+test("MOBILE-3D (phase 021): a portrait screen runs the scene behind cards that stay in the flow, with only the motion switch", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
   const page = await context.newPage();
   const problems = watch(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-  await page.waitForTimeout(1500);
-  await expect(page.locator("canvas.scene")).toHaveCount(0);
+  const canvas = page.locator("canvas.scene");
+  await expect(canvas).toHaveAttribute("data-scene", "3d", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-cards", "flow");
+  // The cards are never hung, hidden or made inert by the scene on a narrow screen.
+  expect(await page.locator(".stop-card").evaluateAll((els) => els.filter((e) => (e as HTMLElement).inert || (e as HTMLElement).style.getPropertyValue("--m") !== "").length)).toBe(0);
+  await expect(page.getByRole("button", { name: /^Motion$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Halftone" })).toBeHidden();
   expect(problems).toEqual([]);
   await context.close();
 });

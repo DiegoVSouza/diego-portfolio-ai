@@ -30,8 +30,8 @@ function onIdle(run: () => void): () => void {
   return () => window.clearTimeout(id);
 }
 
-/** Portrait screens keep the level 1 background: the city needs width, and phones should not pay for it. */
-const portrait = (): boolean => typeof matchMedia === "function" && matchMedia("(max-aspect-ratio: 1/1)").matches;
+/** A phone-sized screen gets the lighter building set: the 606 KB sample building is left out. */
+const narrow = (): boolean => typeof matchMedia === "function" && matchMedia("(max-width: 1199px)").matches;
 
 const HALFTONE_KEY = "scene-halftone";
 const readHalftone = (): boolean => {
@@ -78,7 +78,7 @@ export function SceneHost({ mode, focusSlug, pulseKey }: { mode: BackgroundMode;
   const focus = focusSlug === undefined ? undefined : stopOf(focusSlug);
 
   useEffect(() => {
-    if (!mounted || simple || mode === "2d" || saveData() || portrait() || !canvas.current) return undefined;
+    if (!mounted || simple || mode === "2d" || saveData() || !canvas.current) return undefined;
     const element = canvas.current;
     let cancelled = false;
     const cancelIdle = onIdle(() => {
@@ -100,7 +100,7 @@ export function SceneHost({ mode, focusSlug, pulseKey }: { mode: BackgroundMode;
               districtCount: districts.length,
               headline: "AI ENGINEER",
               mode,
-              models: { truck: truckUrl, moto: motoUrl, buildings: [buildingLarge, buildingMedium, buildingSmall, buildingSample], cars: [carR7, carS64], station: metroStation, trains: [trainA, trainB, trainC] },
+              models: { truck: truckUrl, moto: motoUrl, buildings: narrow() ? [buildingLarge, buildingMedium, buildingSmall] : [buildingLarge, buildingMedium, buildingSmall, buildingSample], cars: [carR7, carS64], station: metroStation, trains: [trainA, trainB, trainC] },
               halftone: readHalftone(),
               focus,
               onActive: (index) => {
@@ -183,16 +183,16 @@ export function SceneHost({ mode, focusSlug, pulseKey }: { mode: BackgroundMode;
     controller.current?.setMotion(!motion);
   };
 
-  if (!mounted || simple || mode === "2d" || portrait()) return null;
+  if (!mounted || simple || mode === "2d") return null;
   return (
     <>
       <canvas ref={canvas} className={running ? "scene on" : "scene"} aria-hidden="true" />
       {running && (
         <aside className="scene-controls" aria-label={t.sceneLabel}>
-          <button type="button" className="tg" onClick={cycle}>
+          <button type="button" className="tg" data-control="quality" onClick={cycle}>
             {t.sceneQuality}: {quality === "auto" ? t.sceneQualityAuto : quality === "high" ? t.sceneQualityHigh : t.sceneQualityLow}
           </button>
-          <button type="button" className="tg" aria-pressed={halftone} aria-keyshortcuts="h" onClick={toggleHalftone}>
+          <button type="button" className="tg" data-control="halftone" aria-pressed={halftone} aria-keyshortcuts="h" onClick={toggleHalftone}>
             {t.sceneHalftone}
           </button>
           {mode === "3d" && focus === undefined && (

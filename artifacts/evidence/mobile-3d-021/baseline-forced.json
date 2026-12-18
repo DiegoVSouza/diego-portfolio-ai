@@ -1,0 +1,22 @@
+{
+  "portrait": {
+    "label": "baseline-forced",
+    "orientation": "portrait",
+    "viewport": {
+      "width": 412,
+      "height": 839
+    },
+    "cpuThrottle": 4,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "forcePortrait": true,
+    "scene": "3d",
+    "sceneOn": true,
+    "quality": "1",
+    "frames": 1786,
+    "p50ms": 10,
+    "p95ms": 20,
+    "fpsMean": 87.4,
+    "measured": "2026-12-18T10:36:45.594Z",
+    "kind": "emulated (Playwright Chrome, CPU 4x, host GPU); not device FPS"
+  }
+}

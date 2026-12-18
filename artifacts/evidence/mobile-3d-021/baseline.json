@@ -1,0 +1,42 @@
+{
+  "portrait": {
+    "label": "baseline",
+    "orientation": "portrait",
+    "viewport": {
+      "width": 412,
+      "height": 839
+    },
+    "cpuThrottle": 4,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "forcePortrait": false,
+    "scene": null,
+    "sceneOn": false,
+    "quality": null,
+    "frames": 0,
+    "p50ms": null,
+    "p95ms": null,
+    "fpsMean": null,
+    "measured": "2026-12-18T10:35:38.022Z",
+    "kind": "emulated (Playwright Chrome, CPU 4x, host GPU); not device FPS"
+  },
+  "landscape": {
+    "label": "baseline",
+    "orientation": "landscape",
+    "viewport": {
+      "width": 839,
+      "height": 412
+    },
+    "cpuThrottle": 4,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "forcePortrait": false,
+    "scene": "3d",
+    "sceneOn": true,
+    "quality": "1",
+    "frames": 1627,
+    "p50ms": 10,
+    "p95ms": 20.1,
+    "fpsMean": 80.1,
+    "measured": "2026-12-18T10:36:06.490Z",
+    "kind": "emulated (Playwright Chrome, CPU 4x, host GPU); not device FPS"
+  }
+}

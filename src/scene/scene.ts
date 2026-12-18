@@ -107,6 +107,13 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
     known[name] = value;
     el.style.setProperty(name, value);
   };
+  /**
+   * Cards hang in the city as the boards' faces only on a wide screen (the 1200 px rule in src/styles/site.css). On a narrower screen they stay
+   * in the page flow and the city shows through a window between them, so the scene leaves the cards, the board panels and the traffic layer alone.
+   */
+  const hangQuery = typeof matchMedia === "function" ? matchMedia("(min-width: 1200px)") : null;
+  const hanging = () => hangQuery?.matches ?? true;
+  let released = false;
   const cardWidth: number[] = [];
   const cardHeight: number[] = [];
 
@@ -357,9 +364,12 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
   post.halftone.enabled = options.halftone !== false;
   canvas.dataset.halftone = post.halftone.enabled ? "on" : "off";
 
+  const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  const small = coarse || (typeof matchMedia === "function" && matchMedia("(max-width: 1199px)").matches);
   const applyScale = () => {
     // The dot cell follows the pixel ratio actually in use, so adaptive quality does not change the dot's look.
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.25) * quality.scale;
+    // A phone-sized or touch screen renders at most one device pixel per CSS pixel: its GPU pays for every pixel of three full-screen passes.
+    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1 : 1.25) * quality.scale;
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     trafficRenderer.setPixelRatio(dpr);
@@ -371,7 +381,7 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
   };
   // A device that looks weak starts a step down; the adaptive loop then raises or lowers it from the real frame time.
   const nav = navigator as Navigator & { deviceMemory?: number };
-  const weak = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || (typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
+  const weak = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || coarse;
   const quality = createQuality(() => {
     applyScale();
     options.onQuality?.(quality.scale);
@@ -531,7 +541,9 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
       camera.quaternion.copy(flownTurn);
     } else flownTurn.copy(camera.quaternion);
     snapTurn = false;
-    const wide = 58 + (motion ? Math.min(9, Math.abs(vel) * 5) : 0);
+    // FOV is vertical: a portrait screen widens it so the avenue still fits across (about the landscape view at aspect 0.45).
+    const base = camera.aspect < 1 ? Math.min(80, 58 + (1 - camera.aspect) * 40) : 58;
+    const wide = base + (motion ? Math.min(9, Math.abs(vel) * 5) : 0);
     fov += (wide - fov) * 0.2;
     if (Math.abs(camera.fov - fov) > 0.05) {
       camera.fov = fov;
@@ -584,7 +596,26 @@ export async function start(canvas: HTMLCanvasElement, options: SceneOptions): P
     const n = (v: number) => v.toFixed(6);
     return `matrix3d(${n(a / cw)},${n(d / cw)},0,${n(g / cw)},${n(b / ch)},${n(e / ch)},0,${n(h / ch)},0,0,1,0,${n(x0)},${n(y0)},0,1)`;
   };
+  const releaseCards = () => {
+    if (released) return;
+    released = true;
+    trafficCanvas.style.visibility = "hidden";
+    for (let k = 0; k < cards.length; k += 1) {
+      world.setCardOverlay(k, false);
+      const el = cards[k];
+      if (!el) continue;
+      el.inert = false;
+      delete el.dataset.shown;
+      delete el.dataset.near;
+      written.delete(el);
+      el.style.removeProperty("--m");
+      el.style.removeProperty("--o");
+    }
+    canvas.dataset.cards = "flow";
+  };
   const updateCards = () => {
+    if (!hanging()) return releaseCards();
+    released = false;
     camera.updateMatrixWorld();
     trafficCanvas.style.visibility = "hidden";
     let shown = 0;
