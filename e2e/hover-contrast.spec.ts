@@ -27,6 +27,7 @@ const ratioOf = (el: Element): number => {
 
 for (const path of ["/", "/projects/agents/"]) {
   test(`hovered links and buttons keep a contrast of 4.5 on ${path}`, async ({ page }) => {
+    test.setTimeout(150_000); // hovers up to 40 targets one by one; a hosted runner needed 54 to 60 seconds
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
     await page.locator("footer").waitFor();
