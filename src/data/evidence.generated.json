@@ -211,10 +211,10 @@
       "mode": "live",
       "command": "accounted local operation, phase 027, as recorded in progress.md",
       "exitCode": 0,
-      "commit": "7491f510236a32d28c92fae9ea9bc2730a4dc3de",
+      "commit": "d9fdce0f2f57b89cd5a3f2fa77e4533ab780189e",
       "path": "docs/harness/progress.md",
       "repo": "https://github.com/DiegoVSouza/supportops-agents",
-      "recordedAt": "2026-11-23",
+      "recordedAt": "2026-12-22",
       "caveat": {
         "en": "Transport and accounting only. Says nothing about answer quality.",
         "pt": "Só transporte e contabilidade. Nada sobre a qualidade da resposta."
@@ -390,6 +390,46 @@
       "caveat": {
         "en": "One run, not a benchmark. Cost is the ledger's estimate, not an invoice.",
         "pt": "Uma execução, não um benchmark. O custo é a estimativa do ledger, não uma fatura."
+      }
+    },
+    {
+      "id": "p05-quality",
+      "project": "supportops",
+      "label": {
+        "en": "Agent quality on fresh cases, real model",
+        "pt": "Qualidade do agente em casos novos, modelo real"
+      },
+      "value": "30/32",
+      "mode": "live",
+      "command": "python scripts/run_live_campaign.py --stage confirmation --campaign p05-confirm-v3 --execute-free",
+      "exitCode": 0,
+      "commit": "99816c03437f669730c59a1aa96f3e14bbdf10fa",
+      "path": "artifacts/evals/live/p05-confirm-v3/report.json",
+      "repo": "https://github.com/DiegoVSouza/supportops-platform",
+      "recordedAt": "2026-12-22",
+      "caveat": {
+        "en": "Single run on fictitious cases. An assistant wrote the cases and the grader; no human reviewed them. It ran before semantic retrieval was added.",
+        "pt": "Uma única execução com casos fictícios. Um assistente escreveu os casos e o avaliador; nenhuma pessoa revisou. Rodou antes da busca semântica entrar."
+      }
+    },
+    {
+      "id": "p05-retrieval",
+      "project": "supportops",
+      "label": {
+        "en": "Portuguese questions with the right document in the top three, deployed image",
+        "pt": "Perguntas em português com o documento certo entre os três primeiros, imagem publicada"
+      },
+      "value": "38/40",
+      "mode": "measured",
+      "command": "python scripts/eval_semantic_retrieval.py evals/retrieval/semantic-pt-v2.json <output>",
+      "exitCode": 0,
+      "commit": "a54c4ca9076dfcf5b23de529719759ae537041b0",
+      "path": "artifacts/evidence/semantic-retrieval-047/deployed-model-v2.json",
+      "repo": "https://github.com/DiegoVSouza/supportops-platform",
+      "recordedAt": "2026-12-22",
+      "caveat": {
+        "en": "Fictitious documents and questions, written by an assistant. Local embedding model, no language model. Measures the search, not the answer.",
+        "pt": "Documentos e perguntas fictícios, escritos por um assistente. Modelo de embeddings local, sem modelo de linguagem. Mede a busca, não a resposta."
       }
     },
     {

@@ -375,6 +375,48 @@
     }
   },
   {
+    "id": "p05-quality",
+    "project": "supportops",
+    "repo": "p05",
+    "path": "artifacts/evals/live/p05-confirm-v3/report.json",
+    "extract": {
+      "kind": "json",
+      "template": "{live_model.passed}/{live_model.trials}"
+    },
+    "mode": "live",
+    "label": {
+      "en": "Agent quality on fresh cases, real model",
+      "pt": "Qualidade do agente em casos novos, modelo real"
+    },
+    "command": "python scripts/run_live_campaign.py --stage confirmation --campaign p05-confirm-v3 --execute-free",
+    "exitCode": 0,
+    "caveat": {
+      "en": "Single run on fictitious cases. An assistant wrote the cases and the grader; no human reviewed them. It ran before semantic retrieval was added.",
+      "pt": "Uma única execução com casos fictícios. Um assistente escreveu os casos e o avaliador; nenhuma pessoa revisou. Rodou antes da busca semântica entrar."
+    }
+  },
+  {
+    "id": "p05-retrieval",
+    "project": "supportops",
+    "repo": "p05",
+    "path": "artifacts/evidence/semantic-retrieval-047/deployed-model-v2.json",
+    "extract": {
+      "kind": "json",
+      "template": "{summary.semantic_hybrid.hit_at_3}/{questions}"
+    },
+    "mode": "measured",
+    "label": {
+      "en": "Portuguese questions with the right document in the top three, deployed image",
+      "pt": "Perguntas em português com o documento certo entre os três primeiros, imagem publicada"
+    },
+    "command": "python scripts/eval_semantic_retrieval.py evals/retrieval/semantic-pt-v2.json <output>",
+    "exitCode": 0,
+    "caveat": {
+      "en": "Fictitious documents and questions, written by an assistant. Local embedding model, no language model. Measures the search, not the answer.",
+      "pt": "Documentos e perguntas fictícios, escritos por um assistente. Modelo de embeddings local, sem modelo de linguagem. Mede a busca, não a resposta."
+    }
+  },
+  {
     "id": "p03-fly-trace",
     "project": "observability",
     "repo": "p03",

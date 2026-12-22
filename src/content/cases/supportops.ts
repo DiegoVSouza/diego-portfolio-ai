@@ -15,11 +15,20 @@ export const detail: CaseDetail = {
     role: t("I designed and built the API, the retrieval, the approval flow, the accounted live path and the console, with coding agents under a spec-first harness.", "Projetei e construí a API, a busca, o fluxo de aprovação, o caminho live contabilizado e o console, com agentes de código sob um harness que começa pela spec."),
     stack: "Python, FastAPI, PostgreSQL, pgvector, Redis, MCP, Keycloak, React, TypeScript, Fly.io, Cloudflare Pages",
     result: t(
-      "The full gate with Docker services passed on the current version ({ev:p05-service-gate}), and the live ledger and key failover tests passed against PostgreSQL 16 ({ev:p05-demo-live}). One real triage on the live demo stack made {ev:p05-live-run}. That is a single run, not a benchmark.",
-      "O gate completo com serviços Docker passou na versão atual ({ev:p05-service-gate}), e os testes do ledger live e do failover de chaves passaram contra PostgreSQL 16 ({ev:p05-demo-live}). Uma triagem real na stack do demo live fez {ev:p05-live-run}. É uma única execução, não um benchmark.",
+      "With a real model, the agents passed {ev:p05-quality} fresh fictitious cases. The published search put the right document in the top three for {ev:p05-retrieval} Portuguese questions. The full gate with Docker services passed ({ev:p05-service-gate}), and the live ledger and key failover tests passed against PostgreSQL 16 ({ev:p05-demo-live}). One real triage on the live demo stack made {ev:p05-live-run}. That is a single run, not a benchmark.",
+      "Com modelo real, os agentes passaram em {ev:p05-quality} casos fictícios novos. A busca publicada trouxe o documento certo entre os três primeiros em {ev:p05-retrieval} perguntas em português. O gate completo com serviços Docker passou ({ev:p05-service-gate}), e os testes do ledger live e do failover de chaves passaram contra PostgreSQL 16 ({ev:p05-demo-live}). Uma triagem real na stack do demo live fez {ev:p05-live-run}. É uma única execução, não um benchmark.",
     ),
   },
   decisions: [
+    {
+      title: t("Search by meaning and by exact word, inside one tenant", "Buscar por significado e por palavra exata, dentro de um tenant"),
+      body: t(
+        "A multilingual embedding model runs inside the service, so search text goes to no outside API. PostgreSQL returns one list by meaning and one by exact words, each filtered by tenant in the query itself, and the two are merged by rank.",
+        "Um modelo de embeddings multilíngue roda dentro do serviço, então o texto da busca não vai para nenhuma API externa. O PostgreSQL devolve uma lista por significado e outra por palavras exatas, cada uma filtrada por tenant na própria consulta, e as duas são unidas pela posição.",
+      ),
+      code: { repo: "p05", path: "supportops_platform/rag/retrieval.py" },
+      rejected: t("Keyword search alone, which misses a question worded differently from the document.", "Só palavra-chave, que perde a pergunta escrita de um jeito diferente do documento."),
+    },
     {
       title: t("Tenant and role come from the token", "Tenant e papel vêm do token"),
       body: t(
@@ -48,9 +57,9 @@ export const detail: CaseDetail = {
       rejected: t("Adding up spend after the fact.", "Somar o gasto depois do fato."),
     },
   ],
-  measured: ["p05-service-gate", "p05-live-run", "p05-demo-live", "p05-tests", "p05-dual-control"],
+  measured: ["p05-quality", "p05-retrieval", "p05-service-gate", "p05-live-run", "p05-demo-live", "p05-tests", "p05-dual-control"],
   notMeasured: [
-    t("Semantic quality of the answers. Retrieval fixtures prove control flow, not meaning.", "Qualidade semântica das respostas. Fixtures de busca provam fluxo de controle, não significado."),
+    t("Answer quality with the new search. The model run came before it, and no human has reviewed the cases or the grading.", "Qualidade das respostas com a busca nova. A execução com modelo veio antes dela, e nenhuma pessoa revisou os casos nem a correção."),
     t("Cost and latency across many live runs. A few single runs are recorded, which is not a benchmark.", "Custo e latência em muitas execuções live. Há algumas execuções isoladas registradas, o que não é um benchmark."),
     t("Throughput under load.", "Vazão sob carga."),
   ],
