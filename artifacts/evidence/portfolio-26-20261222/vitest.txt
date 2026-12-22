@@ -1,0 +1,14 @@
+
+ RUN  v5.0.5 C:/estudo/Golpe/lab/projects/p07
+
+
+ Test Files  19 passed (19)
+      Tests  131 passed (131)
+   Start at  00:58:11
+   Duration  7.58s (environment 76%, setup 17%, transform 3%, tests 2%, import 2%)
+
+Environment  jsdom was created 19 times · 66.36s total, 76% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+exit=0
