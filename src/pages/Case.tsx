@@ -65,7 +65,7 @@ export function CasePage({ slug }: { slug: string }) {
           <div><dt>{t.stack}</dt><dd>{c.tldr.stack}</dd></div>
           <div><dt>{t.result}</dt><dd><Inline text={resolve(c.tldr.result[lang])} /></dd></div>
         </dl>
-        <p className="surface-text"><Inline text={c.summary[lang]} /></p>
+        <p className="surface-text"><Inline text={resolve(c.summary[lang])} /></p>
         <p className="surface-text case-honest">
           <a href="#numbers">{t.notMeasured}</a> · <a href="#fail-h">{t.failures}</a>
         </p>
@@ -142,7 +142,7 @@ ${c.validate.command}`}</code></pre>
                       key={d.title.en}
                       title={d.title[lang]}
                       body={<p><Inline text={resolve(d.body[lang])} /></p>}
-                      rejected={d.rejected[lang]}
+                      rejected={resolve(d.rejected[lang])}
                       link={d.code ? { href: pinnedLink(d.code.repo, d.code.path), text: `${t.linkCode}: ${d.code.path}` } : undefined}
                       labels={{ rejected: t.rejected }}
                     />
@@ -151,7 +151,7 @@ ${c.validate.command}`}</code></pre>
                 <section aria-labelledby="fail-h">
                   <h3 id="fail-h" className="sub-h">{t.failures}</h3>
                   {c.failures.map((f) => (
-                    <FailureCard key={f.what.en} what={plain(f.what[lang])} cause={plain(f.cause[lang])} change={plain(f.change[lang])} labels={{ what: t.failWhat, cause: t.failCause, change: t.failChange }} />
+                    <FailureCard key={f.what.en} what={plain(resolve(f.what[lang]))} cause={plain(resolve(f.cause[lang]))} change={plain(resolve(f.change[lang]))} labels={{ what: t.failWhat, cause: t.failCause, change: t.failChange }} />
                   ))}
                 </section>
                 <section id="numbers" aria-labelledby="res-h">

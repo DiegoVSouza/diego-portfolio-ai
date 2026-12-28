@@ -6,6 +6,7 @@ import { allPaths } from "./site/router";
 import { preload } from "./site/pages";
 import { parsePath } from "./site/router";
 import { render as renderToHtml } from "./entry-server";
+import { caseCards } from "./content/caseIndex";
 
 const wait = async (url: string) => preload(parsePath(url));
 
@@ -62,6 +63,12 @@ describe("prerendered HTML (SEO-001, SEC-001)", () => {
     expect(html).not.toContain('href="/demo/"');
     const other = await renderToHtml("/projects/agents/");
     expect(other).not.toContain('id="live-h"');
+  });
+
+  it("no case page shows a raw evidence token, in either language", async () => {
+    for (const card of caseCards) {
+      for (const base of ["/projects/", "/pt/projects/"]) expect(await renderToHtml(`${base}${card.slug}/`), base + card.slug).not.toContain("{ev:");
+    }
   });
 
   it("a case without a live backend offers the command to reproduce it, in the first stop", async () => {

@@ -174,7 +174,7 @@
     "path": "artifacts/evals/live/p01-conflict-check-v1/report.json",
     "extract": {
       "kind": "json",
-      "template": "{check_20b.found} of 32"
+      "template": "{check_20b.found}/32"
     },
     "mode": "live",
     "label": {
@@ -195,7 +195,7 @@
     "path": "artifacts/evals/live/p01-conflict-check-v1/report.json",
     "extract": {
       "kind": "json",
-      "template": "{current.found} of 32"
+      "template": "{current.found}/32"
     },
     "mode": "live",
     "label": {
@@ -217,7 +217,7 @@
     "extract": {
       "kind": "regex",
       "pattern": "development target NOT met: (\\d+) of (\\d+) marked good",
-      "template": "$1 of $2"
+      "template": "$1/$2"
     },
     "mode": "live",
     "label": {
@@ -239,7 +239,7 @@
     "extract": {
       "kind": "regex",
       "pattern": "\\| `human` \\| (\\d+) of (\\d+)",
-      "template": "$1 of $2"
+      "template": "$1/$2"
     },
     "mode": "live",
     "label": {

@@ -207,7 +207,7 @@
         "en": "Contradictions found inside the classifier, same model and phrases",
         "pt": "Contradições achadas dentro do classificador, mesmo modelo e frases"
       },
-      "value": "9 of 32",
+      "value": "9/32",
       "mode": "live",
       "command": "python scripts/conflict_check.py (single-use campaign p01-conflict-check-v1, 192 calls)",
       "exitCode": 0,
@@ -227,7 +227,7 @@
         "en": "Contradictions found by a separate question, gpt-oss-20b",
         "pt": "Contradições achadas por uma pergunta separada, gpt-oss-20b"
       },
-      "value": "30 of 32",
+      "value": "30/32",
       "mode": "live",
       "command": "python scripts/conflict_check.py (single-use campaign p01-conflict-check-v1, 192 calls)",
       "exitCode": 0,
@@ -247,7 +247,7 @@
         "en": "Tickets that needed a person and were noticed, before the run was stopped",
         "pt": "Pedidos que precisavam de uma pessoa e foram percebidos, antes de a rodada parar"
       },
-      "value": "8 of 14",
+      "value": "8/14",
       "mode": "live",
       "command": "python scripts/human_check.py (campaign p01-human-check-v2, stopped at call 57 of 128)",
       "exitCode": 0,
@@ -267,7 +267,7 @@
         "en": "Good answers of the whole agent in its last run, target 20 not met",
         "pt": "Respostas boas do agente inteiro na última rodada, meta 20 não batida"
       },
-      "value": "18 of 24",
+      "value": "18/24",
       "mode": "live",
       "command": "python scripts/run_live_campaign.py --campaign p01-records-dev-v9 (116 calls), marked by a blind reviewer",
       "exitCode": 0,
