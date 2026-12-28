@@ -11,7 +11,7 @@ export const detail: CaseDetail = {
     problem: t("Framework demos rarely show how to keep contracts, retries, approval pauses and termination comparable.", "Demos de framework raramente mostram como manter contratos, retries, pausas de aprovação e término comparáveis."),
     role: t("I built the supervisor, the shared contract and the adapters, and the accounting for the live operation.", "Construí o supervisor, o contrato compartilhado e os adaptadores, e a contabilidade da operação live."),
     stack: "Python, LangGraph, CrewAI, AutoGen, LlamaIndex, Semantic Kernel",
-    result: t("One live synthetic workflow ran with four provider attempts and {ev:p01-tokens} tokens. That shows the transport and the accounting work. It says nothing about answer quality.", "Um workflow sintético live rodou com quatro tentativas ao provedor e {ev:p01-tokens} tokens. Isso mostra que transporte e contabilidade funcionam. Não diz nada sobre qualidade de resposta."),
+    result: t("With a real model, one separate question found {ev:p01-conflict-separate} contradictory requests; inside the classifier the same model found {ev:p01-conflict-classifier}. The whole agent gave {ev:p01-quality} good answers in its last run and missed its target, so it is not approved for use without a person.", "Com modelo real, uma pergunta separada achou {ev:p01-conflict-separate} pedidos contraditórios; dentro do classificador, o mesmo modelo achou {ev:p01-conflict-classifier}. O agente inteiro deu {ev:p01-quality} respostas boas na última rodada e não bateu a meta, então não está aprovado para uso sem uma pessoa."),
   },
   decisions: [
     {
@@ -26,13 +26,24 @@ export const detail: CaseDetail = {
       code: { repo: "p01", path: "src/supportops_agents/core.py" },
       rejected: t("Trusting the model to say it is done.", "Confiar que o modelo diga que terminou."),
     },
+    {
+      title: t("One hard question gets its own call", "Uma pergunta difícil ganha a própria chamada"),
+      body: t("Spotting a request that contradicts itself was one of many jobs of the classifier, and it failed. A separate call with one task and a few examples passed criteria that were written before the test.", "Perceber um pedido que se contradiz era uma das muitas tarefas do classificador, e ele falhava. Uma chamada separada, com uma tarefa e alguns exemplos, passou em critérios escritos antes do teste."),
+      code: { repo: "p01", path: "agent/prompts/conflict-check.md" },
+      rejected: t("Word lists in code, which did not hold on new phrases.", "Listas de palavras em código, que não se sustentaram em frases novas."),
+    },
   ],
-  measured: ["p01-tokens"],
+  measured: ["p01-conflict-separate", "p01-conflict-classifier", "p01-quality", "p01-human-missed", "p01-tokens"],
   notMeasured: [
     t("Which framework is best. The comparison runs offline on fixtures.", "Qual framework é o melhor. A comparação roda offline sobre fixtures."),
-    t("Answer quality of the live workflow.", "Qualidade da resposta do workflow live."),
+    t("Quality on a final test. The sealed one was prepared and not used, because the weakness below was still open.", "Qualidade em um teste final. O lacrado foi preparado e não foi usado, porque a fraqueza abaixo continuava aberta."),
   ],
   failures: [
+    {
+      what: t("The agent does not reliably notice when a person must take over: threats, fraud, refunds above the limit.", "O agente não percebe com segurança quando uma pessoa precisa assumir: ameaça, fraude, reembolso acima do limite."),
+      cause: t("Word lists did not hold on new phrases. Asking the model for it together with the contradiction noticed {ev:p01-human-missed} before the run was stopped.", "Listas de palavras não se sustentaram em frases novas. Pedir isso ao modelo junto com a contradição percebeu {ev:p01-human-missed} antes de a rodada parar."),
+      change: t("Neither was adopted as the solution. The weakness is open, and those tickets need human review.", "Nada disso foi adotado como solução. A fraqueza está aberta, e esses pedidos precisam de revisão humana."),
+    },
     {
       what: t("A completed call with missing usage replaced its reservation with zeros.", "Uma chamada concluída sem uso informado trocava a reserva por zeros."),
       cause: t("Cumulative accounting treated unknown usage as no usage.", "A contabilidade acumulada tratava uso desconhecido como nenhum uso."),

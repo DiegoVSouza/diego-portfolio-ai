@@ -201,6 +201,86 @@
       }
     },
     {
+      "id": "p01-conflict-classifier",
+      "project": "agents",
+      "label": {
+        "en": "Contradictions found inside the classifier, same model and phrases",
+        "pt": "Contradições achadas dentro do classificador, mesmo modelo e frases"
+      },
+      "value": "9 of 32",
+      "mode": "live",
+      "command": "python scripts/conflict_check.py (single-use campaign p01-conflict-check-v1, 192 calls)",
+      "exitCode": 0,
+      "commit": "8feefd8952e6a1fac14697229cac158e56662ecd",
+      "path": "artifacts/evals/live/p01-conflict-check-v1/report.json",
+      "repo": "https://github.com/DiegoVSouza/supportops-agents",
+      "recordedAt": "2026-12-28",
+      "caveat": {
+        "en": "Several things changed together in the separate question, so the gain belongs to the package.",
+        "pt": "Várias coisas mudaram juntas na pergunta separada, então o ganho é do pacote."
+      }
+    },
+    {
+      "id": "p01-conflict-separate",
+      "project": "agents",
+      "label": {
+        "en": "Contradictions found by a separate question, gpt-oss-20b",
+        "pt": "Contradições achadas por uma pergunta separada, gpt-oss-20b"
+      },
+      "value": "30 of 32",
+      "mode": "live",
+      "command": "python scripts/conflict_check.py (single-use campaign p01-conflict-check-v1, 192 calls)",
+      "exitCode": 0,
+      "commit": "8feefd8952e6a1fac14697229cac158e56662ecd",
+      "path": "artifacts/evals/live/p01-conflict-check-v1/report.json",
+      "repo": "https://github.com/DiegoVSouza/supportops-agents",
+      "recordedAt": "2026-12-28",
+      "caveat": {
+        "en": "New synthetic phrases, one trial each, written by the author of the question. One step, not the whole agent.",
+        "pt": "Frases sintéticas novas, uma tentativa em cada, escritas pelo autor da pergunta. Um passo, não o agente inteiro."
+      }
+    },
+    {
+      "id": "p01-human-missed",
+      "project": "agents",
+      "label": {
+        "en": "Tickets that needed a person and were noticed, before the run was stopped",
+        "pt": "Pedidos que precisavam de uma pessoa e foram percebidos, antes de a rodada parar"
+      },
+      "value": "8 of 14",
+      "mode": "live",
+      "command": "python scripts/human_check.py (campaign p01-human-check-v2, stopped at call 57 of 128)",
+      "exitCode": 0,
+      "commit": "4a7111f9eaab6e90047f436e60b3e2ac235a1a17",
+      "path": ".planning/phases/097-human-check-repeat/VERIFY.md",
+      "repo": "https://github.com/DiegoVSouza/supportops-agents",
+      "recordedAt": "2026-12-28",
+      "caveat": {
+        "en": "Incomplete run. The change was not adopted.",
+        "pt": "Rodada incompleta. A mudança não foi adotada."
+      }
+    },
+    {
+      "id": "p01-quality",
+      "project": "agents",
+      "label": {
+        "en": "Good answers of the whole agent in its last run, target 20 not met",
+        "pt": "Respostas boas do agente inteiro na última rodada, meta 20 não batida"
+      },
+      "value": "18 of 24",
+      "mode": "live",
+      "command": "python scripts/run_live_campaign.py --campaign p01-records-dev-v9 (116 calls), marked by a blind reviewer",
+      "exitCode": 0,
+      "commit": "5c770899a4c1cb98acdf0080c417a96b7c0e7d2c",
+      "path": ".planning/phases/094-records-dev-v9/VERIFY.md",
+      "repo": "https://github.com/DiegoVSouza/supportops-agents",
+      "recordedAt": "2026-12-28",
+      "caveat": {
+        "en": "Development result, not approved quality. Synthetic tickets, one trial each, marked by an AI reviewer and not by a person.",
+        "pt": "Resultado de desenvolvimento, não é qualidade aprovada. Pedidos sintéticos, uma tentativa em cada, notas de um revisor de IA e não de uma pessoa."
+      }
+    },
+    {
       "id": "p01-tokens",
       "project": "agents",
       "label": {
@@ -211,10 +291,10 @@
       "mode": "live",
       "command": "accounted local operation, phase 027, as recorded in progress.md",
       "exitCode": 0,
-      "commit": "d9fdce0f2f57b89cd5a3f2fa77e4533ab780189e",
+      "commit": "7ca77e89b05d46de8b9794e1e154afd507043757",
       "path": "docs/harness/progress.md",
       "repo": "https://github.com/DiegoVSouza/supportops-agents",
-      "recordedAt": "2026-12-22",
+      "recordedAt": "2026-12-28",
       "caveat": {
         "en": "Transport and accounting only. Says nothing about answer quality.",
         "pt": "Só transporte e contabilidade. Nada sobre a qualidade da resposta."
