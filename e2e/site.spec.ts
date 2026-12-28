@@ -64,7 +64,7 @@ test("with JavaScript off, every route still shows its heading, and a case shows
 test("English and Portuguese link to each other and set the document language", async ({ page }) => {
   await page.goto("/projects/agents/");
   expect(await page.evaluate(() => document.documentElement.lang)).toBe("en");
-  await page.getByRole("link", { name: "PT" }).click();
+  await page.getByRole("link", { name: "PT", exact: true }).click();
   await expect(page).toHaveURL(/\/pt\/projects\/agents\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   // The failure gallery is in the README stop, under its h2.
